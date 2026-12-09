@@ -641,3 +641,12 @@ html.js:not(.go) .co .sh { animation-play-state: paused; }
 }
 
 .about-text{white-space:pre-line;font-size:clamp(18px,1.55vw,23px);line-height:1.38;max-width:38em}
+
+/* --- texto mínimo: sin títulos de lámina, notas ni descripciones --- */
+.cap, .lowres-note, .stack-note, .sec-intro, .group-desc,
+.oi-head p, .oi-cell figcaption, #v-cap { display: none !important; }
+.plate:has([data-view="44"]) .cap { display: block !important; }
+.plate:has([data-view="44"]) .cap > :not(.cap-c) { display: none !important; }
+.cap:has(.sheet-link) { display: block !important; }
+.cap:has(.sheet-link) > span { display: none !important; }
+.doll-now { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
