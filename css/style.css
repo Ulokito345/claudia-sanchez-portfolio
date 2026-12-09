@@ -653,3 +653,6 @@ html.js:not(.go) .co .sh { animation-play-state: paused; }
 /* sin nombres de proyecto ni títulos de bloque; "Tony Russell 1976" una sola vez */
 .group-name, .c-title, .oi-head { display: none !important; }
 .group:has([data-view="48"]) .group-name { display: inline !important; }
+
+/* sin la frase de la evolución de Tony */
+.plate:has([data-view="44"]) .cap { display: none !important; }

@@ -1,2 +1,3 @@
 # helper scripts, review screenshots and build debug output are not part of the published site
 _tools/
+assets/fx/light-*
