@@ -30,10 +30,10 @@
    Fill in only what you want shown; empty values render nothing.
    -------------------------------------------------------------------------- */
 window.CONTACT = {
-  email: '',
-  instagram: '',
+  email: 'clau.sb.2006@gmail.com',
+  instagram: 'claaus.jpg',
   artstation: '',
-  linkedin: ''
+  linkedin: 'https://www.linkedin.com/in/claudia-s%C3%A1nchez-blandez-774bb9450'
 };
 
 /* --------------------------------------------------------------------------

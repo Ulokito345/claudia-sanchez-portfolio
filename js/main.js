@@ -551,6 +551,7 @@
     }
     function shown(kind, v) {
       if (kind === 'email') return v;
+      if (kind === 'linkedin') return 'Claudia Sánchez Blandez';
       if (/^https?:\/\//i.test(v)) return v.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
       return '@' + v.replace(/^@/, '');
     }
