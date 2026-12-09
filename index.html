@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudia Sánchez — Vis dev y diseño de personajes</title>
+<meta name="description" content="Portfolio de Claudia Sánchez, estudiante de animación: desarrollo visual, diseño de personajes, fondos y color.">
+<meta name="theme-color" content="#ece8d2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ece8d2'/%3E%3Cpath d='M6 6h20v14l-6 6H6z' fill='%23263838'/%3E%3Cpath d='M26 20v6h-6z' fill='%23923b1b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" type="image/webp" href="assets/cutouts/valeria-reclining-rim-700.webp" imagesrcset="assets/cutouts/valeria-reclining-rim-700.webp 709w, assets/cutouts/valeria-reclining-rim-1400.webp 1418w" imagesizes="(min-width: 720px) 29vw, 50vw">
+<link rel="preload" as="image" type="image/webp" href="assets/cutouts/guitar-flat-rim-700.webp" imagesrcset="assets/cutouts/guitar-flat-rim-700.webp 808w, assets/cutouts/guitar-flat-rim-1400.webp 1615w" imagesizes="(min-width: 720px) 34vw, 62vw">
+<link rel="preload" as="image" type="image/webp" href="assets/cutouts/tony-rim-700.webp" imagesrcset="assets/cutouts/tony-rim-700.webp 336w, assets/cutouts/tony-rim-1400.webp 671w" imagesizes="(min-width: 720px) 21vw, 22vw">
+<link rel="preload" as="image" type="image/webp" href="assets/cutouts/cat-rim-700.webp" imagesrcset="assets/cutouts/cat-rim-700.webp 272w, assets/cutouts/cat-rim-1400.webp 545w" imagesizes="(min-width: 720px) 14vw, 18vw">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* Flags before first paint: ?still=1 (no motion, eager images) and motion preference */
+(function (d) {
+  var q = location.search, c = d.className ? d.className + ' ' : '';
+  c += 'js';
+  if (/[?&]still(=|&|$)/.test(q)) c += ' still';
+  d.className = c;
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#personajes" data-i18n="skip">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <nav class="nav-in wrap" aria-label="Secciones del portfolio" data-i18n-aria="nav.aria">
+    <a class="nav-name" href="#top" aria-label="Claudia Sánchez, volver arriba" data-i18n-aria="nav.home.aria">Claudia Sánchez</a>
+    <ul class="nav-tabs">
+      <li><a href="#personajes" data-spy="personajes"><span class="full" data-i18n="nav.personajes">Diseño de personajes</span><span class="short" data-i18n="nav.personajes.short">Personajes</span></a></li>
+      <li><a href="#visdev" data-spy="visdev"><span class="full" data-i18n="nav.visdev">Vis dev / concept</span><span class="short" data-i18n="nav.visdev.short">Vis dev</span></a></li>
+      <li><a href="#fondos" data-spy="fondos"><span class="full" data-i18n="nav.fondos">Fondos y color</span><span class="short" data-i18n="nav.fondos.short">Fondos</span></a></li>
+      <li><a href="#sketch" data-spy="sketch"><span class="full" data-i18n="nav.sketch">Sketchbook y prints</span><span class="short" data-i18n="nav.sketch.short">Sketchbook</span></a></li>
+    </ul>
+    <div class="nav-side">
+      <a class="nav-info" href="#info" data-spy="info" data-i18n="nav.info">Info</a>
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="lang.group.aria">
+        <button type="button" data-lang="es" aria-pressed="true" aria-label="Ver la página en español" data-i18n-aria="lang.es.aria">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" aria-label="Ver la página en inglés" data-i18n-aria="lang.en.aria">EN</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO: the name, with cut-outs glued around it ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-stage">
+        <h1 class="hero-name"><span class="l1">Claudia</span> <span class="l2">Sánchez</span></h1>
+        <div class="collage" role="img" aria-label="Recortes de sus propias láminas pegados sobre el nombre: una chica tumbada con su discman, un gato dormido, una guitarra, un mechero, un plato de torrijas y un músico de los setenta." data-i18n-aria="hero.collage.aria">
+          <span class="co co-food"><span class="sh"><picture><source media="(max-width: 719px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/cutouts/food-torrijas-rim-700.webp" width="638" height="386" alt="" decoding="async"></picture></span></span>
+          <span class="co co-guitar"><span class="sh"><img src="assets/cutouts/guitar-flat-rim-700.webp" srcset="assets/cutouts/guitar-flat-rim-700.webp 808w, assets/cutouts/guitar-flat-rim-1400.webp 1615w" sizes="(min-width: 720px) 34vw, 62vw" width="808" height="302" alt="" decoding="async" fetchpriority="high"></span></span>
+          <span class="co co-valeria"><span class="sh"><img src="assets/cutouts/valeria-reclining-rim-700.webp" srcset="assets/cutouts/valeria-reclining-rim-700.webp 709w, assets/cutouts/valeria-reclining-rim-1400.webp 1418w" sizes="(min-width: 720px) 29vw, 50vw" width="709" height="434" alt="" decoding="async" fetchpriority="high"></span></span>
+          <span class="co co-cat"><span class="sh"><img src="assets/cutouts/cat-rim-700.webp" srcset="assets/cutouts/cat-rim-700.webp 272w, assets/cutouts/cat-rim-1400.webp 545w" sizes="(min-width: 720px) 14vw, 18vw" width="272" height="172" alt="" decoding="async"></span></span>
+          <span class="co co-lighter"><span class="sh"><picture><source media="(max-width: 719px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/cutouts/lighter-rim-700.webp" width="669" height="448" alt="" decoding="async"></picture></span></span>
+          <span class="co co-tony"><span class="sh"><img src="assets/cutouts/tony-rim-700.webp" srcset="assets/cutouts/tony-rim-700.webp 336w, assets/cutouts/tony-rim-1400.webp 671w" sizes="(min-width: 720px) 21vw, 22vw" width="336" height="709" alt="" decoding="async" fetchpriority="high"></span></span>
+        </div>
+        <p class="hero-tag"><span class="mono" data-i18n="hero.tagline">Vis dev · Diseño de personajes — Portfolio 2026</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A ============ -->
+  <section class="sec" id="personajes" aria-labelledby="h-personajes">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-n mono" aria-hidden="true">A</p>
+        <h2 id="h-personajes" data-i18n="sec.personajes.title">Diseño de personajes</h2>
+        <p class="sec-intro" data-i18n="sec.personajes.intro">Quién es cada uno, cómo se planta y qué se pone: del primer boceto al turnaround.</p>
+        <span class="peek peek-a" aria-hidden="true"><img src="assets/cutouts/vampire-girl-rim-700.webp" width="369" height="705" alt="" loading="lazy" decoding="async"></span>
+      </header>
+      <div class="sec-body" data-section="personajes"></div>
+    </div>
+  </section>
+
+  <!-- ============ B ============ -->
+  <section class="sec" id="visdev" aria-labelledby="h-visdev">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-n mono" aria-hidden="true">B</p>
+        <h2 id="h-visdev" data-i18n="sec.visdev.title">Vis dev / concept</h2>
+        <p class="sec-intro" data-i18n="sec.visdev.intro">El mundo alrededor del personaje: su cuarto, sus cosas y la luz que les cae encima.</p>
+        <span class="peek peek-b" aria-hidden="true"><img src="assets/cutouts/prop-tote-rim-700.webp" width="575" height="520" alt="" loading="lazy" decoding="async"></span>
+      </header>
+      <div class="sec-body" data-section="visdev"></div>
+    </div>
+  </section>
+
+  <!-- ============ C ============ -->
+  <section class="sec" id="fondos" aria-labelledby="h-fondos">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-n mono" aria-hidden="true">C</p>
+        <h2 id="h-fondos" data-i18n="sec.fondos.title">Fondos y color</h2>
+        <p class="sec-intro" data-i18n="sec.fondos.intro">Fondos para cortos y pruebas de luz: un mismo sitio a distintas horas.</p>
+        <span class="peek peek-c" aria-hidden="true"><img src="assets/cutouts/jizo-rim-1400.webp" width="236" height="351" alt="" loading="lazy" decoding="async"></span>
+      </header>
+      <div class="sec-body" data-section="fondos"></div>
+    </div>
+  </section>
+
+  <!-- ============ D ============ -->
+  <section class="sec" id="sketch" aria-labelledby="h-sketch">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-n mono" aria-hidden="true">D</p>
+        <h2 id="h-sketch" data-i18n="sec.sketch.title">Sketchbook y prints</h2>
+        <p class="sec-intro" data-i18n="sec.sketch.intro">Ilustración personal y páginas de cuaderno.</p>
+        <span class="peek peek-d" aria-hidden="true"><img src="assets/cutouts/sketch-guitarist-rim-700.webp" width="481" height="529" alt="" loading="lazy" decoding="async"></span>
+      </header>
+      <div class="sec-body" data-section="sketch"></div>
+    </div>
+  </section>
+
+  <noscript><p class="wrap noscript">Las láminas se cargan con JavaScript. / The plates are loaded with JavaScript.</p></noscript>
+</main>
+
+<!-- ============ INFO ============ -->
+<footer class="info" id="info" aria-labelledby="h-info">
+  <div class="wrap info-in">
+    <h2 id="h-info" class="info-title" data-i18n="info.title">Info</h2>
+    <div class="info-about">
+      <h3 class="mono" data-i18n="about.title">Sobre mí</h3>
+      <p class="about-text" data-i18n="about.text">Soy Claudia Sánchez, estudiante de animación. Me dedico al desarrollo visual y al diseño de personajes. Aquí hay personajes, props, fondos y unas cuantas páginas de cuaderno.</p>
+    </div>
+    <div class="info-contact">
+      <h3 class="mono" data-i18n="contact.title">Contacto</h3>
+      <ul class="contact-list" id="contact"><li data-i18n="contact.soon">Contacto: próximamente</li></ul>
+      <div class="lang lang-foot" role="group" aria-label="Idioma" data-i18n-aria="lang.group.aria">
+        <button type="button" data-lang="es" aria-pressed="true" aria-label="Ver la página en español" data-i18n-aria="lang.es.aria">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" aria-label="Ver la página en inglés" data-i18n-aria="lang.en.aria">EN</button>
+      </div>
+    </div>
+    <div class="info-cut" aria-hidden="true">
+      <span class="fc fc-uno"><img src="assets/cutouts/prop-uno-rim-700.webp" width="378" height="384" alt="" loading="lazy" decoding="async"></span>
+      <span class="fc fc-cards"><img src="assets/cutouts/valeria-cards-rim-700.webp" width="551" height="572" alt="" loading="lazy" decoding="async"></span>
+    </div>
+    <p class="info-foot mono"><span data-i18n="footer.line">© 2026 Claudia Sánchez. Todo lo que ves aquí lo he dibujado yo.</span> <a href="#top" data-i18n="footer.top">Volver arriba</a></p>
+  </div>
+</footer>
+
+<!-- ============ VIEWER ============ -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Visor de imágenes" data-i18n-aria="viewer.aria" hidden>
+  <div class="v-bar mono">
+    <span class="v-count" id="v-count" aria-live="polite"></span>
+    <span class="v-hint" id="v-hint"></span>
+    <button type="button" class="v-btn v-close" id="v-close" data-i18n="viewer.close">Cerrar</button>
+  </div>
+  <div class="v-stage" id="v-stage"><img id="v-img" alt="" draggable="false"></div>
+  <div class="v-foot mono">
+    <button type="button" class="v-btn v-prev" id="v-prev"><span aria-hidden="true">←</span> <span data-i18n="viewer.prev">Anterior</span></button>
+    <p class="v-cap" id="v-cap"></p>
+    <button type="button" class="v-btn v-next" id="v-next"><span data-i18n="viewer.next">Siguiente</span> <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<script src="js/manifest.js"></script>
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1655 @@
+{
+ "generated": "build_assets.py",
+ "plates": [
+  {
+   "id": "58",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 1265,
+     "src": "assets/plates/58-480.webp"
+    },
+    {
+     "w": 797,
+     "h": 2101,
+     "src": "assets/plates/58-797.webp"
+    }
+   ],
+   "w": 797,
+   "h": 2101,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/valeria.PNG"
+  },
+  {
+   "id": "59",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 317,
+     "src": "assets/plates/59-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 634,
+     "src": "assets/plates/59-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1057,
+     "src": "assets/plates/59-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1057,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/vestuario.PNG"
+  },
+  {
+   "id": "55",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 280,
+     "src": "assets/plates/55-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 559,
+     "src": "assets/plates/55-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 932,
+     "src": "assets/plates/55-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 932,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/poses.PNG"
+  },
+  {
+   "id": "54",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 263,
+     "src": "assets/plates/54-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 526,
+     "src": "assets/plates/54-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 877,
+     "src": "assets/plates/54-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 877,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/estudio de siluetas.PNG"
+  },
+  {
+   "id": "52",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 458,
+     "src": "assets/plates/52-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 916,
+     "src": "assets/plates/52-960.webp"
+    },
+    {
+     "w": 1280,
+     "h": 1221,
+     "src": "assets/plates/52-1280.webp"
+    }
+   ],
+   "w": 1280,
+   "h": 1221,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/bocetos chulis.png"
+  },
+  {
+   "id": "48",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 972,
+     "src": "assets/plates/48-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1943,
+     "src": "assets/plates/48-960.webp"
+    }
+   ],
+   "w": 960,
+   "h": 1943,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TONY RUSSELL 1976/tony.png"
+  },
+  {
+   "id": "49",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 235,
+     "src": "assets/plates/49-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 470,
+     "src": "assets/plates/49-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 783,
+     "src": "assets/plates/49-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 783,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TONY RUSSELL 1976/turnaround.PNG"
+  },
+  {
+   "id": "46",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 274,
+     "src": "assets/plates/46-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 548,
+     "src": "assets/plates/46-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 913,
+     "src": "assets/plates/46-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 913,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TONY RUSSELL 1976/poses.png"
+  },
+  {
+   "id": "45",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 284,
+     "src": "assets/plates/45-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 567,
+     "src": "assets/plates/45-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 945,
+     "src": "assets/plates/45-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 945,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TONY RUSSELL 1976/gestos.PNG"
+  },
+  {
+   "id": "44",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 327,
+     "src": "assets/plates/44-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 653,
+     "src": "assets/plates/44-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1089,
+     "src": "assets/plates/44-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1089,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TONY RUSSELL 1976/evolucion personaje (sin contexto es raro, si quieres no lo metas).PNG"
+  },
+  {
+   "id": "51",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 431,
+     "src": "assets/plates/51-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 861,
+     "src": "assets/plates/51-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1435,
+     "src": "assets/plates/51-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1435,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TRABAJOS SUELTOS/familia vampira vegana.PNG"
+  },
+  {
+   "id": "43",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 251,
+     "src": "assets/plates/43-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 502,
+     "src": "assets/plates/43-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 837,
+     "src": "assets/plates/43-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 837,
+   "alpha": true,
+   "lowRes": false,
+   "original": "RAVERA RUSA EN 1991/turnaround.png"
+  },
+  {
+   "id": "42",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 1394,
+     "src": "assets/plates/42-480.webp"
+    },
+    {
+     "w": 652,
+     "h": 1894,
+     "src": "assets/plates/42-652.webp"
+    }
+   ],
+   "w": 652,
+   "h": 1894,
+   "alpha": true,
+   "lowRes": false,
+   "original": "RAVERA RUSA EN 1991/ravera.PNG"
+  },
+  {
+   "id": "41",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 1394,
+     "src": "assets/plates/41-480.webp"
+    },
+    {
+     "w": 652,
+     "h": 1894,
+     "src": "assets/plates/41-652.webp"
+    }
+   ],
+   "w": 652,
+   "h": 1894,
+   "alpha": true,
+   "lowRes": false,
+   "original": "RAVERA RUSA EN 1991/prueba de color.PNG"
+  },
+  {
+   "id": "50",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 940,
+     "src": "assets/plates/50-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1880,
+     "src": "assets/plates/50-960.webp"
+    },
+    {
+     "w": 1522,
+     "h": 2980,
+     "src": "assets/plates/50-1522.webp"
+    }
+   ],
+   "w": 1522,
+   "h": 2980,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TRABAJOS SUELTOS/este ns si meterlo, decide tu.PNG"
+  },
+  {
+   "id": "53",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/53-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/53-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/53-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/cuarto.png"
+  },
+  {
+   "id": "57",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 353,
+     "src": "assets/plates/57-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 707,
+     "src": "assets/plates/57-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1178,
+     "src": "assets/plates/57-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1178,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/props.PNG"
+  },
+  {
+   "id": "56",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 292,
+     "src": "assets/plates/56-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 585,
+     "src": "assets/plates/56-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 975,
+     "src": "assets/plates/56-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 975,
+   "alpha": true,
+   "lowRes": false,
+   "original": "VERANO EN EL PUEBLO/props 2.PNG"
+  },
+  {
+   "id": "47",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 298,
+     "src": "assets/plates/47-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 595,
+     "src": "assets/plates/47-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 992,
+     "src": "assets/plates/47-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 992,
+   "alpha": true,
+   "lowRes": false,
+   "original": "TONY RUSSELL 1976/props.PNG"
+  },
+  {
+   "id": "07",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/07-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/07-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/07-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/exploracion 2.JPG"
+  },
+  {
+   "id": "19",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/19-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/19-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/19-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/p3.jpg"
+  },
+  {
+   "id": "04",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/04-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/04-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/04-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/corto after hours.JPG"
+  },
+  {
+   "id": "06",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/06-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/06-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/06-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/corto urbex.png"
+  },
+  {
+   "id": "05",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 274,
+     "src": "assets/plates/05-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 547,
+     "src": "assets/plates/05-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 912,
+     "src": "assets/plates/05-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 912,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/corto urbex 2.png"
+  },
+  {
+   "id": "03",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 308,
+     "src": "assets/plates/03-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 616,
+     "src": "assets/plates/03-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1027,
+     "src": "assets/plates/03-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1027,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/corto after hours (2).JPG"
+  },
+  {
+   "id": "10",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/10-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/10-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/10-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/exploracion 3.JPG"
+  },
+  {
+   "id": "08",
+   "sizes": [
+    {
+     "w": 867,
+     "h": 487,
+     "src": "assets/plates/08-867.webp"
+    }
+   ],
+   "w": 867,
+   "h": 487,
+   "alpha": false,
+   "lowRes": true,
+   "original": "FONDOS Y COLOR/exploracion 3.1.jpg"
+  },
+  {
+   "id": "09",
+   "sizes": [
+    {
+     "w": 856,
+     "h": 485,
+     "src": "assets/plates/09-856.webp"
+    }
+   ],
+   "w": 856,
+   "h": 485,
+   "alpha": false,
+   "lowRes": true,
+   "original": "FONDOS Y COLOR/exploracion 3.2.jpg"
+  },
+  {
+   "id": "13",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 270,
+     "src": "assets/plates/13-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 540,
+     "src": "assets/plates/13-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 900,
+     "src": "assets/plates/13-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 900,
+   "alpha": false,
+   "lowRes": false,
+   "original": "FONDOS Y COLOR/exploracion 4.JPG"
+  },
+  {
+   "id": "11",
+   "sizes": [
+    {
+     "w": 678,
+     "h": 381,
+     "src": "assets/plates/11-678.webp"
+    }
+   ],
+   "w": 678,
+   "h": 381,
+   "alpha": false,
+   "lowRes": true,
+   "original": "FONDOS Y COLOR/exploracion 4.1.jpg"
+  },
+  {
+   "id": "12",
+   "sizes": [
+    {
+     "w": 735,
+     "h": 411,
+     "src": "assets/plates/12-735.webp"
+    }
+   ],
+   "w": 735,
+   "h": 411,
+   "alpha": false,
+   "lowRes": true,
+   "original": "FONDOS Y COLOR/exploracion 4.2.jpg"
+  },
+  {
+   "id": "01",
+   "sizes": [
+    {
+     "w": 674,
+     "h": 402,
+     "src": "assets/plates/01-674.webp"
+    }
+   ],
+   "w": 674,
+   "h": 402,
+   "alpha": false,
+   "lowRes": true,
+   "original": "FONDOS Y COLOR/CUARTO TONY 2.jpg"
+  },
+  {
+   "id": "02",
+   "sizes": [
+    {
+     "w": 704,
+     "h": 392,
+     "src": "assets/plates/02-704.webp"
+    }
+   ],
+   "w": 704,
+   "h": 392,
+   "alpha": false,
+   "lowRes": true,
+   "original": "FONDOS Y COLOR/CUARTO TONY.jpg"
+  },
+  {
+   "id": "21",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 679,
+     "src": "assets/plates/21-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1358,
+     "src": "assets/plates/21-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 2263,
+     "src": "assets/plates/21-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 2263,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/p5.jpg"
+  },
+  {
+   "id": "20",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 679,
+     "src": "assets/plates/20-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1358,
+     "src": "assets/plates/20-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 2263,
+     "src": "assets/plates/20-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 2263,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/p4.jpg"
+  },
+  {
+   "id": "25",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 679,
+     "src": "assets/plates/25-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1358,
+     "src": "assets/plates/25-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 2263,
+     "src": "assets/plates/25-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 2263,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/p9.jpg"
+  },
+  {
+   "id": "26",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 480,
+     "src": "assets/plates/26-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 960,
+     "src": "assets/plates/26-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1600,
+     "src": "assets/plates/26-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1600,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/print3.jpg"
+  },
+  {
+   "id": "16",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 384,
+     "src": "assets/plates/16-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 768,
+     "src": "assets/plates/16-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1280,
+     "src": "assets/plates/16-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1280,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/Print sofav4.jpg"
+  },
+  {
+   "id": "24",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 339,
+     "src": "assets/plates/24-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 679,
+     "src": "assets/plates/24-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1131,
+     "src": "assets/plates/24-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1131,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/prints/p8.jpg"
+  },
+  {
+   "id": "30",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 341,
+     "src": "assets/plates/30-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 682,
+     "src": "assets/plates/30-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1137,
+     "src": "assets/plates/30-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1137,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_1559.jpg",
+   "blend": "multiply"
+  },
+  {
+   "id": "27",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 468,
+     "src": "assets/plates/27-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 935,
+     "src": "assets/plates/27-960.webp"
+    },
+    {
+     "w": 1280,
+     "h": 1247,
+     "src": "assets/plates/27-1280.webp"
+    }
+   ],
+   "w": 1280,
+   "h": 1247,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_1517.jpg",
+   "blend": "multiply"
+  },
+  {
+   "id": "39",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 640,
+     "src": "assets/plates/39-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1280,
+     "src": "assets/plates/39-960.webp"
+    },
+    {
+     "w": 1200,
+     "h": 1600,
+     "src": "assets/plates/39-1200.webp"
+    }
+   ],
+   "w": 1200,
+   "h": 1600,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_8532.jpeg",
+   "blend": "multiply"
+  },
+  {
+   "id": "29",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 358,
+     "src": "assets/plates/29-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 716,
+     "src": "assets/plates/29-960.webp"
+    },
+    {
+     "w": 1600,
+     "h": 1193,
+     "src": "assets/plates/29-1600.webp"
+    }
+   ],
+   "w": 1600,
+   "h": 1193,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_1558.jpg",
+   "blend": "multiply"
+  },
+  {
+   "id": "35",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 652,
+     "src": "assets/plates/35-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1305,
+     "src": "assets/plates/35-960.webp"
+    },
+    {
+     "w": 1200,
+     "h": 1631,
+     "src": "assets/plates/35-1200.webp"
+    }
+   ],
+   "w": 1200,
+   "h": 1631,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_3918.jpg",
+   "blend": "normal"
+  },
+  {
+   "id": "38",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 605,
+     "src": "assets/plates/38-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1211,
+     "src": "assets/plates/38-960.webp"
+    },
+    {
+     "w": 1200,
+     "h": 1514,
+     "src": "assets/plates/38-1200.webp"
+    }
+   ],
+   "w": 1200,
+   "h": 1514,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_7086.jpg",
+   "blend": "normal"
+  },
+  {
+   "id": "33",
+   "sizes": [
+    {
+     "w": 480,
+     "h": 640,
+     "src": "assets/plates/33-480.webp"
+    },
+    {
+     "w": 960,
+     "h": 1280,
+     "src": "assets/plates/33-960.webp"
+    },
+    {
+     "w": 1200,
+     "h": 1600,
+     "src": "assets/plates/33-1200.webp"
+    }
+   ],
+   "w": 1200,
+   "h": 1600,
+   "alpha": false,
+   "lowRes": false,
+   "original": "PROYECTOS PERSONALES/sketchbook-dibujos al natural/IMG_3210.jpg",
+   "blend": "multiply"
+  }
+ ],
+ "cutouts": [
+  {
+   "name": "lighter",
+   "source": "47",
+   "sizes": [
+    {
+     "w": 1322,
+     "h": 880,
+     "src": "assets/cutouts/lighter-1400.webp"
+    },
+    {
+     "w": 700,
+     "h": 466,
+     "src": "assets/cutouts/lighter-700.webp"
+    }
+   ],
+   "sourceBox": [
+    365,
+    363,
+    1687,
+    1243
+   ],
+   "w": 1322,
+   "h": 880,
+   "rim": {
+    "w": 1338,
+    "h": 896,
+    "sizes": [
+     {
+      "w": 1338,
+      "h": 896,
+      "src": "assets/cutouts/lighter-rim-1400.webp"
+     },
+     {
+      "w": 669,
+      "h": 448,
+      "src": "assets/cutouts/lighter-rim-700.webp"
+     }
+    ],
+    "rimPx": 5.7
+   }
+  },
+  {
+   "name": "guitar-flat",
+   "source": "47",
+   "sizes": [],
+   "rim": {
+    "w": 1615,
+    "h": 603,
+    "sizes": [
+     {
+      "w": 1615,
+      "h": 603,
+      "src": "assets/cutouts/guitar-flat-rim-1400.webp"
+     },
+     {
+      "w": 808,
+      "h": 302,
+      "src": "assets/cutouts/guitar-flat-rim-700.webp"
+     }
+    ],
+    "rimPx": 6.0
+   }
+  },
+  {
+   "name": "guitar",
+   "source": "47",
+   "sizes": [
+    {
+     "w": 1120,
+     "h": 1400,
+     "src": "assets/cutouts/guitar-1400.webp"
+    },
+    {
+     "w": 560,
+     "h": 700,
+     "src": "assets/cutouts/guitar-700.webp"
+    }
+   ],
+   "sourceBox": [
+    1905,
+    125,
+    3322,
+    1897
+   ],
+   "w": 1120,
+   "h": 1400
+  },
+  {
+   "name": "tony",
+   "source": "48",
+   "sizes": [],
+   "sourceBox": [
+    1478,
+    69,
+    2410,
+    2068
+   ],
+   "rim": {
+    "w": 671,
+    "h": 1418,
+    "sizes": [
+     {
+      "w": 671,
+      "h": 1418,
+      "src": "assets/cutouts/tony-rim-1400.webp"
+     },
+     {
+      "w": 336,
+      "h": 709,
+      "src": "assets/cutouts/tony-rim-700.webp"
+     }
+    ],
+    "rimPx": 6.0
+   }
+  },
+  {
+   "name": "vampire-girl",
+   "source": "51",
+   "sizes": [],
+   "sourceBox": [
+    1232,
+    946,
+    1954,
+    2340
+   ],
+   "rim": {
+    "w": 738,
+    "h": 1410,
+    "sizes": [
+     {
+      "w": 738,
+      "h": 1410,
+      "src": "assets/cutouts/vampire-girl-rim-1400.webp"
+     },
+     {
+      "w": 369,
+      "h": 705,
+      "src": "assets/cutouts/vampire-girl-rim-700.webp"
+     }
+    ],
+    "rimPx": 6.0
+   }
+  },
+  {
+   "name": "cat",
+   "source": "51",
+   "sizes": [],
+   "sourceBox": [
+    2545,
+    1995,
+    3076,
+    2326
+   ],
+   "rim": {
+    "w": 545,
+    "h": 345,
+    "sizes": [
+     {
+      "w": 545,
+      "h": 345,
+      "src": "assets/cutouts/cat-rim-1400.webp"
+     },
+     {
+      "w": 272,
+      "h": 172,
+      "src": "assets/cutouts/cat-rim-700.webp"
+     }
+    ],
+    "rimPx": 4.0
+   }
+  },
+  {
+   "name": "valeria-reclining",
+   "source": "55",
+   "sizes": [],
+   "sourceBox": [
+    131,
+    1120,
+    1705,
+    2075
+   ],
+   "rim": {
+    "w": 1418,
+    "h": 867,
+    "sizes": [
+     {
+      "w": 1418,
+      "h": 867,
+      "src": "assets/cutouts/valeria-reclining-rim-1400.webp"
+     },
+     {
+      "w": 709,
+      "h": 434,
+      "src": "assets/cutouts/valeria-reclining-rim-700.webp"
+     }
+    ],
+    "rimPx": 6.0
+   }
+  },
+  {
+   "name": "valeria-cards",
+   "source": "55",
+   "sizes": [],
+   "sourceBox": [
+    2552,
+    646,
+    3641,
+    1777
+   ],
+   "rim": {
+    "w": 1103,
+    "h": 1145,
+    "sizes": [
+     {
+      "w": 1103,
+      "h": 1145,
+      "src": "assets/cutouts/valeria-cards-rim-1400.webp"
+     },
+     {
+      "w": 551,
+      "h": 572,
+      "src": "assets/cutouts/valeria-cards-rim-700.webp"
+     }
+    ],
+    "rimPx": 4.8
+   }
+  },
+  {
+   "name": "food-macarrones",
+   "source": "56",
+   "sizes": [
+    {
+     "w": 1009,
+     "h": 643,
+     "src": "assets/cutouts/food-macarrones-1400.webp"
+    },
+    {
+     "w": 700,
+     "h": 446,
+     "src": "assets/cutouts/food-macarrones-700.webp"
+    }
+   ],
+   "sourceBox": [
+    370,
+    190,
+    1379,
+    833
+   ],
+   "w": 1009,
+   "h": 643
+  },
+  {
+   "name": "food-bocadillo",
+   "source": "56",
+   "sizes": [
+    {
+     "w": 1389,
+     "h": 649,
+     "src": "assets/cutouts/food-bocadillo-1400.webp"
+    },
+    {
+     "w": 700,
+     "h": 327,
+     "src": "assets/cutouts/food-bocadillo-700.webp"
+    }
+   ],
+   "sourceBox": [
+    1883,
+    304,
+    3272,
+    953
+   ],
+   "w": 1389,
+   "h": 649
+  },
+  {
+   "name": "food-gazpacho",
+   "source": "56",
+   "sizes": [
+    {
+     "w": 1130,
+     "h": 1001,
+     "src": "assets/cutouts/food-gazpacho-1400.webp"
+    },
+    {
+     "w": 700,
+     "h": 620,
+     "src": "assets/cutouts/food-gazpacho-700.webp"
+    }
+   ],
+   "sourceBox": [
+    594,
+    932,
+    1724,
+    1933
+   ],
+   "w": 1130,
+   "h": 1001
+  },
+  {
+   "name": "food-torrijas",
+   "source": "56",
+   "sizes": [
+    {
+     "w": 1259,
+     "h": 756,
+     "src": "assets/cutouts/food-torrijas-1400.webp"
+    },
+    {
+     "w": 700,
+     "h": 420,
+     "src": "assets/cutouts/food-torrijas-700.webp"
+    }
+   ],
+   "sourceBox": [
+    2080,
+    1145,
+    3339,
+    1901
+   ],
+   "w": 1259,
+   "h": 756,
+   "rim": {
+    "w": 1275,
+    "h": 772,
+    "sizes": [
+     {
+      "w": 1275,
+      "h": 772,
+      "src": "assets/cutouts/food-torrijas-rim-1400.webp"
+     },
+     {
+      "w": 638,
+      "h": 386,
+      "src": "assets/cutouts/food-torrijas-rim-700.webp"
+     }
+    ],
+    "rimPx": 5.4
+   }
+  },
+  {
+   "name": "prop-uno",
+   "source": "57",
+   "sizes": [
+    {
+     "w": 741,
+     "h": 754,
+     "src": "assets/cutouts/prop-uno-1400.webp"
+    },
+    {
+     "w": 688,
+     "h": 700,
+     "src": "assets/cutouts/prop-uno-700.webp"
+    }
+   ],
+   "sourceBox": [
+    602,
+    220,
+    1343,
+    974
+   ],
+   "w": 741,
+   "h": 754,
+   "rim": {
+    "w": 755,
+    "h": 768,
+    "sizes": [
+     {
+      "w": 755,
+      "h": 768,
+      "src": "assets/cutouts/prop-uno-rim-1400.webp"
+     },
+     {
+      "w": 378,
+      "h": 384,
+      "src": "assets/cutouts/prop-uno-rim-700.webp"
+     }
+    ],
+    "rimPx": 4.0
+   }
+  },
+  {
+   "name": "prop-bravo",
+   "source": "57",
+   "sizes": [
+    {
+     "w": 891,
+     "h": 953,
+     "src": "assets/cutouts/prop-bravo-1400.webp"
+    },
+    {
+     "w": 654,
+     "h": 700,
+     "src": "assets/cutouts/prop-bravo-700.webp"
+    }
+   ],
+   "sourceBox": [
+    1925,
+    28,
+    2816,
+    981
+   ],
+   "w": 891,
+   "h": 953
+  },
+  {
+   "name": "prop-discman",
+   "source": "57",
+   "sizes": [
+    {
+     "w": 1060,
+     "h": 1340,
+     "src": "assets/cutouts/prop-discman-1400.webp"
+    },
+    {
+     "w": 554,
+     "h": 700,
+     "src": "assets/cutouts/prop-discman-700.webp"
+    }
+   ],
+   "sourceBox": [
+    899,
+    688,
+    1959,
+    2028
+   ],
+   "w": 1060,
+   "h": 1340
+  },
+  {
+   "name": "prop-tote",
+   "source": "57",
+   "sizes": [
+    {
+     "w": 1136,
+     "h": 1025,
+     "src": "assets/cutouts/prop-tote-1400.webp"
+    },
+    {
+     "w": 700,
+     "h": 632,
+     "src": "assets/cutouts/prop-tote-700.webp"
+    }
+   ],
+   "sourceBox": [
+    2245,
+    1058,
+    3381,
+    2083
+   ],
+   "w": 1136,
+   "h": 1025,
+   "rim": {
+    "w": 1150,
+    "h": 1039,
+    "sizes": [
+     {
+      "w": 1150,
+      "h": 1039,
+      "src": "assets/cutouts/prop-tote-rim-1400.webp"
+     },
+     {
+      "w": 575,
+      "h": 520,
+      "src": "assets/cutouts/prop-tote-rim-700.webp"
+     }
+    ],
+    "rimPx": 4.9
+   }
+  },
+  {
+   "name": "jizo",
+   "source": "04",
+   "sizes": [],
+   "rim": {
+    "w": 236,
+    "h": 351,
+    "sizes": [
+     {
+      "w": 236,
+      "h": 351,
+      "src": "assets/cutouts/jizo-rim-1400.webp"
+     },
+     {
+      "w": 118,
+      "h": 176,
+      "src": "assets/cutouts/jizo-rim-700.webp"
+     }
+    ],
+    "rimPx": 5.0
+   }
+  },
+  {
+   "name": "sketch-guitarist",
+   "source": "30",
+   "sizes": [],
+   "rim": {
+    "w": 962,
+    "h": 1058,
+    "sizes": [
+     {
+      "w": 962,
+      "h": 1058,
+      "src": "assets/cutouts/sketch-guitarist-rim-1400.webp"
+     },
+     {
+      "w": 481,
+      "h": 529,
+      "src": "assets/cutouts/sketch-guitarist-rim-700.webp"
+     }
+    ],
+    "rimPx": 3.0
+   }
+  }
+ ],
+ "flip": [
+  {
+   "name": "tony",
+   "source": "49",
+   "frames": [
+    "assets/flip/tony-1.webp",
+    "assets/flip/tony-2.webp",
+    "assets/flip/tony-3.webp",
+    "assets/flip/tony-4.webp",
+    "assets/flip/tony-5.webp",
+    "assets/flip/tony-6.webp",
+    "assets/flip/tony-7.webp",
+    "assets/flip/tony-8.webp"
+   ],
+   "w": 469,
+   "h": 1200,
+   "count": 8
+  },
+  {
+   "name": "ravera",
+   "source": "43",
+   "frames": [
+    "assets/flip/ravera-1.webp",
+    "assets/flip/ravera-2.webp",
+    "assets/flip/ravera-3.webp",
+    "assets/flip/ravera-4.webp",
+    "assets/flip/ravera-5.webp",
+    "assets/flip/ravera-6.webp",
+    "assets/flip/ravera-7.webp",
+    "assets/flip/ravera-8.webp"
+   ],
+   "w": 389,
+   "h": 1200,
+   "count": 8
+  }
+ ],
+ "doll": {
+  "name": "valeria",
+  "source": "59",
+  "frames": [
+   "assets/doll/valeria-1.webp",
+   "assets/doll/valeria-2.webp",
+   "assets/doll/valeria-3.webp",
+   "assets/doll/valeria-4.webp"
+  ],
+  "tags": [
+   "assets/doll/valeria-1-tag.webp",
+   "assets/doll/valeria-2-tag.webp",
+   "assets/doll/valeria-3-tag.webp",
+   "assets/doll/valeria-4-tag.webp"
+  ],
+  "w": 547,
+  "h": 1400,
+  "tagW": 240,
+  "tagH": 297,
+  "count": 4
+ }
+}
