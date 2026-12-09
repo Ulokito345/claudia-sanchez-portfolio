@@ -6,6 +6,16 @@
 <title>Claudia Sánchez — Vis dev y diseño de personajes</title>
 <meta name="description" content="Portfolio de Claudia Sánchez, estudiante de animación: desarrollo visual, diseño de personajes, fondos y color.">
 <meta name="theme-color" content="#ece8d2">
+<!-- Link previews. og:image must be an absolute URL for most apps: once the site address is known,
+     replace assets/og.jpg with the full https://… address of that file. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claudia Sánchez — Vis dev y diseño de personajes">
+<meta property="og:description" content="Portfolio de Claudia Sánchez, estudiante de animación: desarrollo visual, diseño de personajes, fondos y color.">
+<meta property="og:image" content="https://ulokito345.github.io/claudia-sanchez-portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El nombre Claudia Sánchez con recortes de sus personajes pegados alrededor.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ece8d2'/%3E%3Cpath d='M6 6h20v14l-6 6H6z' fill='%23263838'/%3E%3Cpath d='M26 20v6h-6z' fill='%23923b1b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +32,12 @@
   c += 'js';
   if (/[?&]still(=|&|$)/.test(q)) c += ' still';
   d.className = c;
+  /* the cut-outs are laid down once the name's font has arrived (they are placed against its letters),
+     or after 1.2 s at the latest */
+  var done = false;
+  function go() { if (!done) { done = true; d.className += ' go'; } }
+  try { document.fonts.load('1em "Instrument Serif"', 'Claudia Sánchez').then(go, go); } catch (e) { go(); }
+  setTimeout(go, 1200);
 })(document.documentElement);
 </script>
 </head>
@@ -61,7 +77,7 @@
           <span class="co co-lighter"><span class="sh"><picture><source media="(max-width: 719px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/cutouts/lighter-rim-700.webp" width="669" height="448" alt="" decoding="async"></picture></span></span>
           <span class="co co-tony"><span class="sh"><img src="assets/cutouts/tony-rim-700.webp" srcset="assets/cutouts/tony-rim-700.webp 336w, assets/cutouts/tony-rim-1400.webp 671w" sizes="(min-width: 720px) 21vw, 22vw" width="336" height="709" alt="" decoding="async" fetchpriority="high"></span></span>
         </div>
-        <p class="hero-tag"><span class="mono" data-i18n="hero.tagline">Vis dev · Diseño de personajes — Portfolio 2026</span></p>
+        <p class="hero-tag"><span class="mono"><span class="tag-a" data-i18n="hero.tagline.a">Vis dev · Diseño de personajes</span> <span class="tag-b" data-i18n="hero.tagline.b">— Portfolio 2026</span></span></p>
       </div>
     </div>
   </section>
@@ -99,7 +115,7 @@
         <p class="sec-n mono" aria-hidden="true">C</p>
         <h2 id="h-fondos" data-i18n="sec.fondos.title">Fondos y color</h2>
         <p class="sec-intro" data-i18n="sec.fondos.intro">Fondos para cortos y pruebas de luz: un mismo sitio a distintas horas.</p>
-        <span class="peek peek-c" aria-hidden="true"><img src="assets/cutouts/jizo-rim-1400.webp" width="236" height="351" alt="" loading="lazy" decoding="async"></span>
+        <span class="peek peek-c" aria-hidden="true"><img src="assets/cutouts/cabin-rim-700.webp" srcset="assets/cutouts/cabin-rim-700.webp 376w, assets/cutouts/cabin-rim-1400.webp 751w" sizes="(min-width: 720px) 11vw, 78px" width="376" height="446" alt="" loading="lazy" decoding="async"></span>
       </header>
       <div class="sec-body" data-section="fondos"></div>
     </div>
@@ -127,7 +143,13 @@
     <h2 id="h-info" class="info-title" data-i18n="info.title">Info</h2>
     <div class="info-about">
       <h3 class="mono" data-i18n="about.title">Sobre mí</h3>
-      <p class="about-text" data-i18n="about.text">Soy Claudia Sánchez, estudiante de animación. Me dedico al desarrollo visual y al diseño de personajes. Aquí hay personajes, props, fondos y unas cuantas páginas de cuaderno.</p>
+      <p class="about-text" data-i18n="about.text">Tengo 20 años y estudio tercero de Animación en UDIT, en Madrid. Me interesan sobre todo el desarrollo visual, el concept art y el diseño de personajes.
+
+Me gusta escribir, crear y desarrollar mis propias ideas e historias, y me interesa especialmente cómo el color, la composición y la atmósfera contribuyen a la narrativa visual. Uno de mis objetivos a largo plazo es especializarme en diseño de color y explorar su papel en la identidad visual de un proyecto.
+
+Ahora mismo me centro sobre todo en animación 2D e ilustración, mientras voy explorando poco a poco el mundo del 3D.
+
+Fuera de la animación, me gusta aprender idiomas, cantar y tocar todos los instrumentos que puedo.</p>
     </div>
     <div class="info-contact">
       <h3 class="mono" data-i18n="contact.title">Contacto</h3>

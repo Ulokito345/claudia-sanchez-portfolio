@@ -26,21 +26,22 @@
 
   /* ------------------------------------------------------------ layout
      c = desktop grid-column (12 cols unless the group says otherwise)
-     m = mobile grid-column (6 cols). fig = tall single figure (height-capped) */
+     m = mobile grid-column (6 cols), t = tablet grid-column (720-1100px, 12 cols).
+     fig = tall single figure (height-capped). eq = equal-height row (widths follow each plate's ratio) */
   var LAYOUT = {
     personajes: [
       { project: 'verano', rows: [
-        { end: 1, items: [{ p: '58', c: '1 / 4', fig: 1 }, { doll: '59', c: '5 / 13' }] },
+        { end: 1, items: [{ p: '58', c: '1 / 4', t: '1 / 6', fig: 1, dollh: 1 }, { doll: '59', c: '5 / 13', t: '6 / 13' }] },
         { items: [{ p: '55' }] },
         { end: 1, items: [{ p: '54', c: '1 / 8' }, { p: '52', c: '9 / 13' }] }
       ] },
       { project: 'tony', rows: [
-        { end: 1, items: [{ p: '48', c: '1 / 5', fig: 1 }, { flip: '49', name: 'tony', c: '6 / 13' }] },
+        { end: 1, items: [{ p: '48', c: '1 / 7', fig: 1, jc: 1 }, { flip: '49', name: 'tony', c: '7 / 13', jc: 1 }] },
         { items: [{ p: '46' }] },
         { end: 1, items: [{ p: '45', c: '1 / 6' }, { p: '44', c: '6 / 13' }] }
       ] },
       { project: 'ravera', rows: [
-        { end: 1, items: [{ flip: '43', name: 'ravera', c: '1 / 7' }, { p: '42', c: '7 / 11', fig: 1 }, { p: '41', c: '11 / 13', fig: 1, small: 1 }] }
+        { end: 1, items: [{ flip: '43', name: 'ravera', c: '1 / 5' }, { p: '42', c: '6 / 10', fig: 1 }, { p: '41', c: '11 / 13', fig: 1, small: 1 }] }
       ] },
       /* two short projects share one band: the groups sit side by side on desktop */
       { project: 'vampiros', gc: '1 / 10', cols: 9, pair: 1, rows: [
@@ -65,20 +66,19 @@
         { items: [{ p: '03', c: '4 / 13' }] },
         { items: [{ p: '10', c: '1 / 10' }, { stack: ['08', '09'], label: 'variants.label', c: '10 / 13' }] },
         { items: [{ p: '13', c: '1 / 10' }, { stack: ['11', '12'], label: 'variants.label', c: '10 / 13' }] },
-        { end: 1, items: [{ text: 'variants.tonyroom', note: 'variants.tonyroom.note', c: '1 / 7' },
-          { p: '01', c: '7 / 10', m: '1 / 4' }, { p: '02', c: '10 / 13', m: '4 / 7' }] }
+        { items: [{ stack: ['01', '02'], pair: 1, label: 'variants.tonyroom', note: 'variants.tonyroom.note', c: '7 / 13' }] }
       ] }
     ],
     sketch: [
       { rows: [
         { end: 1, items: [{ p: '21', c: '1 / 5' }, { p: '20', c: '5 / 9', m: '1 / 4' }, { p: '25', c: '9 / 13', m: '4 / 7' }] },
-        { end: 1, items: [{ p: '26', c: '1 / 6' }, { p: '16', c: '6 / 13' }] },
+        { eq: 1, items: [{ p: '26' }, { p: '16' }] },
         { items: [{ p: '24', c: '4 / 13' }] }
       ] },
       { project: 'sketchbook', rows: [
-        { end: 1, items: [{ p: '30', c: '1 / 8' }, { p: '27', c: '8 / 13' }] },
-        { end: 1, items: [{ p: '39', c: '1 / 6' }, { p: '29', c: '6 / 13' }] },
-        { end: 1, items: [{ p: '35', c: '1 / 5', m: '1 / 4' }, { p: '38', c: '5 / 9', m: '4 / 7' }, { p: '33', c: '9 / 13' }] }
+        { eq: 1, items: [{ p: '30' }, { p: '27' }] },
+        { eq: 1, items: [{ p: '39' }, { p: '29' }] },
+        { eq: 1, items: [{ p: '35', m: '1 / 4' }, { p: '38', m: '4 / 7' }, { p: '33' }] }
       ] }
     ]
   };
@@ -147,10 +147,13 @@
     });
     return n;
   }
+  /* Phones: the slot is declared narrower than it is, so that a 3x screen (390-430 px wide) takes the 960 file
+     (still about 2.5 device pixels per CSS pixel) instead of one almost twice as heavy. */
+  var PHONE = 0.74;
   function span(c) { var p = String(c || '1 / 13').split('/'); return (+p[1]) - (+p[0]); }
   function sizesFor(item, cols) {
     var d = span(item.c || ('1 / ' + ((cols || 12) + 1))) / 12;
-    var m = span(item.m || '1 / 7') / 6;
+    var m = span(item.m || '1 / 7') / 6 * PHONE;
     return '(min-width: 720px) calc(min(100vw, 1440px) * ' + d.toFixed(3) + '), calc(100vw * ' + m.toFixed(3) + ')';
   }
   function lazy(img) {
@@ -221,8 +224,14 @@
       fig.style.setProperty('--ar', (mp.w / mp.h).toFixed(4));
     }
     if (item.small) fig.className += ' plate--small';
+    if (item.dollh) fig.className += ' plate--dollh';
     if (p.lowRes) fig.className += ' plate--lowres';
     if (mp.blend === 'multiply') fig.className += ' plate--paper';
+    /* a height-capped figure is much narrower than its column: say so, and the browser picks a smaller file */
+    if (item.fig && !sizes) {
+      var far = mp.w / mp.h, cap = item.small ? 380 : 780, capM = item.small ? 300 : 480;
+      sizes = '(min-width: 720px) ' + Math.round(cap * far) + 'px, ' + Math.round(capM * far * PHONE) + 'px';
+    }
     var img = plateImg(id, sizes || sizesFor(item, cols));
     if (p.lowRes || p.noZoom) {
       fig.appendChild(el('div', 'plate-img', img));   /* small, never enlarged, not clickable */
@@ -362,6 +371,7 @@
     if (!F) return buildPlate({ p: id, c: item.c, m: item.m });
     var n = F.count, cur = 0;
     var fig = el('figure', 'flip');
+    fig.style.setProperty('--ar', (F.w / F.h).toFixed(4));
     var st = frameStack(F.frames, F.w, F.h);
     var stage = el('div', 'stage', st.box);
     stage.setAttribute('role', 'img');
@@ -461,9 +471,13 @@
   }
 
   function buildStack(item, cols) {
-    var box = el('div', 'stack');
-    box.appendChild(bind(el('p', 'stack-label mono'), 'text', function () { return t(item.label); }));
-    item.stack.forEach(function (id) { box.appendChild(buildPlate({ p: id, c: item.c, m: '1 / 4' }, cols)); });
+    var box = el('div', 'stack' + (item.pair ? ' stack--pair' : ''));
+    var label = el('p', 'stack-label mono');
+    label.appendChild(bind(el('span'), 'text', function () { return t(item.label); }));
+    if (item.note) label.appendChild(bind(el('span', 'stack-note'), 'text', function () { return t(item.note); }));
+    box.appendChild(label);
+    var sizes = item.pair ? '(min-width: 720px) calc(min(100vw, 1440px) * ' + (span(item.c) / 24).toFixed(3) + '), 37vw' : null;
+    item.stack.forEach(function (id) { box.appendChild(buildPlate({ p: id, c: item.c, m: '1 / 4' }, cols, sizes)); });
     return box;
   }
 
@@ -487,11 +501,23 @@
         group.appendChild(head);
       }
       g.rows.forEach(function (r) {
-        var row = el('div', 'row rv' + (r.end ? ' end' : ''));
+        var row = el('div', 'row rv' + (r.end ? ' end' : '') + (r.eq ? ' eq' : ''));
         row.style.setProperty('--cols', cols);
+        /* equal-height row: each plate's share of the width is its ratio over the sum of ratios */
+        var arSum = 0, arSumM = 0;
+        if (r.eq) r.items.forEach(function (it) {
+          it.ar = mfById[it.p].w / mfById[it.p].h;
+          arSum += it.ar; if (it.m) arSumM += it.ar;
+        });
         r.items.forEach(function (it) {
           var node;
-          if (it.p) node = buildPlate(it, cols);
+          if (it.p && r.eq) {
+            node = buildPlate(it, cols, '(min-width: 720px) calc(min(100vw, 1440px) * ' + (it.ar / arSum).toFixed(3) +
+              '), calc(100vw * ' + ((it.m ? it.ar / arSumM : 1) * PHONE).toFixed(3) + ')');
+            node.style.setProperty('--fx', it.ar.toFixed(4));
+            if (it.m) node.style.setProperty('--fxm', it.ar.toFixed(4) + ' 1 0%');
+          }
+          else if (it.p) node = buildPlate(it, cols);
           else if (it.doll) node = buildDoll(it);
           else if (it.flip) node = buildFlip(it);
           else if (it.index) node = buildIndex(it);
@@ -500,6 +526,8 @@
           if (!node) return;
           if (it.c) node.style.setProperty('--c', it.c);
           if (it.m) node.style.setProperty('--m', it.m);
+          if (it.t) node.style.setProperty('--t', it.t);
+          if (it.jc) node.className += ' jc';
           row.appendChild(node);
         });
         group.appendChild(row);
@@ -550,29 +578,36 @@
       bPrev = doc.getElementById('v-prev'), bNext = doc.getElementById('v-next'),
       bClose = doc.getElementById('v-close'), stage = doc.getElementById('v-stage');
     var api = { open: false, render: render };
-    var ids = [], at = 0, opener = null, zoomed = false, lockY = 0, natW = 0, natH = 0;
+    var ids = [], at = 0, opener = null, zoomed = false, lockY = 0, natW = 0, natH = 0, closing = false;
     var outside = [doc.getElementById('nav'), doc.getElementById('main'), doc.getElementById('info')];
     img.draggable = false;
 
-    /* A wide sheet fitted to a narrow screen is barely larger than its thumbnail:
-       tapping it fills the height instead and lets it scroll sideways. */
-    function canZoom() {
+    /* A wide sheet fitted to a narrow screen is barely larger than its thumbnail: tapping it fills the
+       height instead and lets it scroll sideways ('x'). A tall figure on a short screen (a phone on its
+       side) gets the mirror treatment: it fills the width and scrolls down ('y'). */
+    function zoomAxis() {
       var w = stage.clientWidth, h = stage.clientHeight;
-      if (!w || !h || !natW || !natH) return false;
-      var cs = getComputedStyle(stage), availH = h - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var fittedH = Math.min(availH, (w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) * natH / natW);
-      return fittedH < availH * 0.62;
+      if (!w || !h || !natW || !natH) return '';
+      var cs = getComputedStyle(stage);
+      var availH = h - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var availW = w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (Math.min(availH, availW * natH / natW) < availH * 0.62) return 'x';
+      if (h < 520 && Math.min(availW, availH * natW / natH) < Math.min(availW, natW) * 0.62) return 'y';
+      return '';
     }
+    function canZoom() { return !!zoomAxis(); }
     function setZoom(on) {
-      zoomed = !!on;
-      stage.classList.toggle('zoom', zoomed);
-      if (zoomed) stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+      var axis = on ? zoomAxis() : '';
+      zoomed = !!axis;
+      stage.classList.toggle('zoom', axis === 'x');
+      stage.classList.toggle('zoom-y', axis === 'y');
+      stage.scrollLeft = 0; stage.scrollTop = 0;      /* sheets read from the left, figures from the head */
       refreshHint();
     }
     function refreshHint() {
       var cz = api.open && canZoom();
       stage.classList.toggle('can-zoom', cz || zoomed);
-      hint.textContent = cz && !zoomed ? t('plate.zoom.hint') : '';
+      hint.textContent = zoomed ? t(stage.classList.contains('zoom-y') ? 'plate.zoom.out.y' : 'plate.zoom.out') : (cz ? t('plate.zoom.hint') : '');
     }
     function render() {
       var id = ids[at], p = plateById[id], mp = mfById[id];
@@ -582,6 +617,7 @@
       img.src = top.src;
       img.width = top.w; img.height = top.h;
       natW = top.w; natH = top.h;
+      stage.style.setProperty('--nw', top.w + 'px');
       img.alt = L(p.alt);
       img.className = mp.alpha ? 'mat' : (mp.blend === 'multiply' ? 'paper' : '');
       cap.textContent = '';
@@ -633,11 +669,20 @@
       img.removeAttribute('src');
       if (opener && opener.focus) opener.focus({ preventScroll: true });
       if (fromHistory !== true) {
-        try { if (history.state && history.state.viewer) history.back(); } catch (e) { /* ignore */ }
+        /* drop our history entry; the popstate this causes arrives later and must not close a viewer
+           that was opened again in the meantime */
+        try { if (history.state && history.state.viewer) { closing = true; history.back(); } } catch (e) { closing = false; }
       }
       setTimeout(function () { try { history.scrollRestoration = 'auto'; } catch (e) { /* ignore */ } }, 600);
     }
-    window.addEventListener('popstate', function () { close(true); });
+    window.addEventListener('popstate', function () {
+      if (closing) {
+        closing = false;
+        if (api.open) { try { history.pushState({ viewer: 1 }, ''); } catch (e) { /* ignore */ } }   /* reopened meanwhile */
+        return;
+      }
+      close(true);
+    });
     bPrev.addEventListener('click', function () { step(-1); });
     bNext.addEventListener('click', function () { step(1); });
     bClose.addEventListener('click', close);
@@ -672,7 +717,7 @@
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4 && ids.length > 1) step(dx < 0 ? 1 : -1);
     });
     stage.addEventListener('pointercancel', function () { sx = null; });
-    window.addEventListener('resize', function () { if (api.open) { if (zoomed && !canZoom()) setZoom(false); refreshHint(); } });
+    window.addEventListener('resize', function () { if (api.open) { if (zoomed) setZoom(false); refreshHint(); } });
 
     doc.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-view]') : null;

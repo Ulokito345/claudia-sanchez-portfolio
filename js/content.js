@@ -67,7 +67,8 @@ window.I18N = {
     'lang.en.aria': 'Ver la página en inglés',
 
     /* Hero */
-    'hero.tagline': 'Vis dev · Diseño de personajes — Portfolio 2026',
+    'hero.tagline.a': 'Vis dev · Diseño de personajes',
+    'hero.tagline.b': '— Portfolio 2026',
     'hero.collage.aria': 'Recortes de sus propias láminas pegados sobre el nombre: una chica tumbada con su discman, un gato dormido, una guitarra, un mechero, un plato de torrijas y un músico de los setenta.',
 
     /* Sections */
@@ -110,6 +111,8 @@ window.I18N = {
     'plate.sheet.full': 'Ver la hoja completa',
     'plate.sheet.of': 'Ver hoja: {title}',
     'plate.zoom.hint': 'Toca la imagen para ampliarla',
+    'plate.zoom.out': 'Desliza para ver la hoja · toca para salir',
+    'plate.zoom.out.y': 'Desliza hacia abajo · toca para salir',
 
     /* Paper doll (59) */
     'doll.title': 'Recortable: el vestuario de Valeria',
@@ -147,7 +150,7 @@ window.I18N = {
     /* Info */
     'info.title': 'Info',
     'about.title': 'Sobre mí',
-    'about.text': 'Soy Claudia Sánchez, estudiante de animación. Me dedico al desarrollo visual y al diseño de personajes. Aquí hay personajes, props, fondos y unas cuantas páginas de cuaderno.',
+    'about.text': 'Tengo 20 años y estudio tercero de Animación en UDIT, en Madrid. Me interesan sobre todo el desarrollo visual, el concept art y el diseño de personajes.\n\nMe gusta escribir, crear y desarrollar mis propias ideas e historias, y me interesa especialmente cómo el color, la composición y la atmósfera contribuyen a la narrativa visual. Uno de mis objetivos a largo plazo es especializarme en diseño de color y explorar su papel en la identidad visual de un proyecto.\n\nAhora mismo me centro sobre todo en animación 2D e ilustración, mientras voy explorando poco a poco el mundo del 3D.\n\nFuera de la animación, me gusta aprender idiomas, cantar y tocar todos los instrumentos que puedo.',
     'contact.title': 'Contacto',
     'contact.email': 'Correo',
     'contact.instagram': 'Instagram',
@@ -184,7 +187,8 @@ window.I18N = {
     'lang.en.aria': 'View the page in English',
 
     /* Hero */
-    'hero.tagline': 'Vis dev · Character design — Portfolio 2026',
+    'hero.tagline.a': 'Vis dev · Character design',
+    'hero.tagline.b': '— Portfolio 2026',
     'hero.collage.aria': 'Cut-outs from her own sheets glued onto the name: a girl lying down with her discman, a sleeping cat, a guitar, a lighter, a plate of torrijas and a seventies musician.',
 
     /* Sections */
@@ -227,6 +231,8 @@ window.I18N = {
     'plate.sheet.full': 'See the full sheet',
     'plate.sheet.of': 'See sheet: {title}',
     'plate.zoom.hint': 'Tap the image to enlarge it',
+    'plate.zoom.out': 'Swipe to see the sheet · tap to exit',
+    'plate.zoom.out.y': 'Swipe down · tap to exit',
 
     /* Paper doll (59) */
     'doll.title': 'Paper doll: Valeria’s wardrobe',
@@ -264,7 +270,7 @@ window.I18N = {
     /* Info */
     'info.title': 'Info',
     'about.title': 'About',
-    'about.text': 'I’m Claudia Sánchez, an animation student. I work in visual development and character design. Here you’ll find characters, props, backgrounds and a few sketchbook pages.',
+    'about.text': 'I’m a 20-year-old third-year Animation student at UDIT in Madrid, with a particular interest in visual development, concept art and character design.\n\nI enjoy writing, creating and developing my own ideas and stories, and I’m particularly interested in how colour, composition and atmosphere contribute to visual storytelling. One of my long-term goals is to specialise in colour design and explore its role in shaping the visual identity of a project.\n\nI’m currently focusing mostly on 2D animation and illustration, while gradually exploring the world of 3D.\n\nOutside of animation, I enjoy learning languages, singing and playing as many instruments as I can.',
     'contact.title': 'Contact',
     'contact.email': 'Email',
     'contact.instagram': 'Instagram',

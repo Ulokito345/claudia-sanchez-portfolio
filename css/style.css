@@ -13,7 +13,7 @@
   --teal: #263838;
   --rim: #f6f3e6;
 
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --serif: 'Instrument Serif', 'CS Serif Fallback', 'Times New Roman', serif;
   --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
 
@@ -21,6 +21,14 @@
   --gap: clamp(12px, 1.8vw, 24px);
   --rgap: clamp(28px, 4vw, 48px);     /* space under a plate before the next one in the same row */
   --nav-h: 56px;
+}
+
+/* Until Instrument Serif arrives (or if it never does) the name is set in a local serif squeezed to the
+   same widths and baseline, so the cut-outs that are placed against the letters stay on the right letters. */
+@font-face {
+  font-family: 'CS Serif Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Times');
+  size-adjust: 84.2%; ascent-override: 117.6%; descent-override: 36.8%; line-gap-override: 0%;
 }
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
@@ -57,7 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .skip {
   position: absolute; left: var(--gut); top: -80px; z-index: 100;
-  background: var(--ink); color: var(--paper); padding: 10px 14px;
+  background: var(--ink); color: var(--paper); padding: 16px 14px;
   font: 400 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
 }
 .skip:focus { top: 8px; }
@@ -119,7 +127,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     grid-template-areas: "name side" "tabs tabs";
     min-height: 0;
   }
-  .nav-name { grid-area: name; font-size: 20px; padding-block: 11px 9px; }
+  .nav-name { grid-area: name; font-size: 20px; padding-block: 12px; }
   .nav-side { grid-area: side; gap: 6px; }
   .nav-info { margin-bottom: 0; border: 0; padding-inline: 10px; }
   .nav-info[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -134,7 +142,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     scrollbar-width: none;
   }
   .nav-tabs::-webkit-scrollbar { display: none; }
-  .nav-tabs a { font-size: 10.5px; letter-spacing: .06em; height: 44px; }
+  .nav-tabs a { font-size: 10.5px; letter-spacing: .06em; height: 44px; min-width: 44px; justify-content: center; }
+  .nav-tabs li:first-child a { justify-content: flex-start; }
+  .nav-tabs li:last-child a { justify-content: flex-end; }
+}
+@media (max-width: 340px) {
+  .nav-tabs { gap: 6px; }
+  .nav-tabs a { letter-spacing: .03em; }
 }
 
 /* ---------------------------------------------------------------- HERO */
@@ -154,6 +168,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: clamp(88px, min(calc((min(100vw, 1440px) - 2 * var(--gut)) / 4.52), calc(var(--vh, 1vh) * 27.5)), 290px);
   padding-top: .84em;
   padding-bottom: .7em;
+  margin-inline: auto;          /* when the size is height-limited the block is narrower than the column */
 }
 .hero-name {
   position: relative; z-index: 1;
@@ -189,14 +204,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .co-valeria { width: 1.6em; left: .5em; top: .04em; --r: -7deg; --d: .15s; --fx: -.1em; --fy: -.14em; --fr: -4deg; }
 .co-cat     { width: .78em; left: 2.44em; top: 1.14em; --r: 4deg; --d: .45s; --fy: -.1em; --fr: 5deg; }
 .co-food    { width: .42em; left: 3.02em; top: 1.37em; z-index: 0; --r: -9deg; --d: .7s; --fy: -.08em; --fr: 6deg; }
-.co-guitar  { width: 1.96em; left: .5em; top: 2.34em; --r: 0deg; --d: .3s; --fx: -.12em; --fy: .08em; --fr: -4deg; }
+.co-guitar  { width: 1.96em; left: .62em; top: 2.4em; --r: 0deg; --d: .3s; --fx: -.12em; --fy: .08em; --fr: -4deg; }
 .co-lighter { width: .46em; left: .07em; top: 1.9em; --r: -14deg; --d: .6s; --fx: -.08em; --fy: .04em; --fr: -8deg; }
 .co-tony    { width: 1.26em; left: 3.2em; top: .37em; --r: 2deg; --d: .55s; --fx: .14em; --fy: 0em; --fr: 3deg; }
 
 /* the one line under the name sits inside the collage: right of the guitar body, under its neck */
-.hero-tag { position: absolute; left: 1.56em; top: 3.075em; z-index: 3; white-space: nowrap; color: var(--ink-2); line-height: 0; }
-.hero-tag .mono { display: block; }
-.hero-tag .mono::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--rust); margin-right: 10px; }
+.hero-tag { position: absolute; left: 1.78em; top: 2.83em; z-index: 3; white-space: nowrap; color: var(--ink-2); }
+.hero-tag .mono, .hero-tag .mono span { display: block; }
+.hero-tag .tag-a::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--rust); margin-right: 10px; }
+.hero-tag .tag-b { padding-left: 17px; }
+/* small collages (narrow or short windows): the line is wider in em and would reach Tony's flares, so it drops below them */
+@media (max-width: 1000px), (max-height: 700px) {
+  .hero-tag { top: 3.07em; }
+  .hero-tag .mono span { display: inline; }
+  .hero-tag .tag-b { padding-left: 0; }
+}
 
 /* portrait tablets: no forced full-height hero, the collage simply takes its own height */
 @media (min-width: 720px) and (max-aspect-ratio: 1/1) {
@@ -211,11 +233,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .co-valeria { width: 1.6em; left: .5em; top: -.02em; }
   .co-cat { width: .54em; left: 2.1em; top: 1.612em; --r: 0deg; }
   .co-guitar { width: 2.02em; left: .02em; top: 2.42em; }
-  .co-tony { width: .64em; left: auto; right: 0; top: 2.5em; }
+  .co-tony { width: .78em; left: auto; right: 0; top: 2.3em; }
   .co-lighter, .co-food { display: none; }
   /* the tagline sits under the guitar, beside Tony's legs */
-  .hero-tag { left: 0; top: 3.32em; width: 2.2em; white-space: normal; }
-  .hero-tag .mono { font-size: 10.5px; letter-spacing: .05em; }
+  .hero-tag { left: 0; top: 3.32em; white-space: nowrap; }
+  .hero-tag .mono { letter-spacing: .05em; }
+  .hero-tag .mono span { display: block; }
+  .hero-tag .tag-b { padding-left: 17px; }
 }
 
 /* ---------------------------------------------------------------- SECTIONS */
@@ -244,14 +268,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .peek img { width: 100%; }
 .peek-a { width: clamp(84px, 11vw, 168px); }
 .peek-b { width: clamp(104px, 15vw, 230px); }
-.peek-c { width: clamp(70px, 8.6vw, 128px); }
+.peek-c { width: clamp(84px, 11vw, 164px); transform: rotate(-3deg); transform-origin: 0 100%; bottom: 4px; }
 .peek-d { width: clamp(96px, 13vw, 196px); transform: rotate(3deg); transform-origin: 100% 100%; bottom: 6px; }
 @media (max-width: 719px) {
   .sec-intro { max-width: 66%; }
   .peek { filter: drop-shadow(2px 3px 0 rgba(18, 19, 8, .3)); }
   .peek-a { width: 62px; right: 4%; }
   .peek-b { width: 96px; }
-  .peek-c { width: 58px; right: 5%; }
+  .peek-c { width: 78px; right: 4%; }
   .peek-d { width: 88px; }
   .sec-head h2 { max-width: 6.4em; }
 }
@@ -284,6 +308,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .row > * > :first-child { align-self: start; }
 .row.end > * > :first-child { align-self: end; }
 .row.end > .rowtext { align-self: end; }
+/* equal-height rows: every plate gets a width in proportion to its own ratio (--fx), so tops and bottoms line up */
+.row.eq { display: flex; align-items: flex-start; }
+.row.eq > * { flex: var(--fx, 1) 1 0%; }
 
 /* two short projects side by side: their heads, pictures and captions share the same three tracks */
 @media (min-width: 720px) {
@@ -301,8 +328,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    so the box exists before the lazy image arrives and nothing below it moves */
 .plate--fig { --fig-h: min(calc(var(--vh, 1vh) * 84), 780px); }
 .plate--fig.plate--small { --fig-h: min(calc(var(--vh, 1vh) * 42), 380px); }
+.plate--fig.plate--dollh { --fig-h: calc(min(calc(var(--vh, 1vh) * 72), 640px) + clamp(22px, 3vw, 36px) + clamp(18px, 2.4vw, 28px)); }
 .plate--fig > :first-child { width: min(100%, calc(var(--fig-h) * var(--ar))); }
 .plate--paper img { mix-blend-mode: multiply; }
+/* a figure and its turnaround share a row: each is centred in its half (the item is as wide as its picture) */
+@media (min-width: 720px) {
+  .row > .plate--fig.jc { width: min(100%, calc(var(--fig-h) * var(--ar))); justify-self: center; }
+  .row > .plate--fig.jc > :first-child { width: 100%; }
+  .row > .flip.jc { width: min(100%, calc(var(--fh) * var(--ar) + 2 * var(--fpad))); justify-self: center; }
+}
 
 .cap {
   margin-top: 10px;
@@ -322,21 +356,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font: 400 14px/1.45 var(--sans); letter-spacing: 0; text-transform: none;
   color: var(--ink-2); max-width: 44em;
 }
-.lowres-note { display: block; margin-top: 2px; color: var(--ink-2); font-size: 10px; }
+.lowres-note { display: block; margin-top: 2px; color: var(--ink-2); }
 
 /* master + variants */
 .stack { display: grid; gap: var(--gap); align-content: start; align-self: start; }
 .stack-label { color: var(--ink); padding-top: 8px; border-top: 1px solid var(--line); }
+.stack .cap-p { display: none; }                 /* the label (and the master plate beside it) already names the project */
+.stack-note { margin-top: 4px; font: 400 14px/1.45 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2); display: block; }
+/* a pair of small tests side by side under one label, in identical boxes */
+.stack--pair { grid-template-columns: 1fr 1fr; }
+.stack--pair .stack-label { grid-column: 1 / -1; }
+.stack--pair .plate-img img { aspect-ratio: 16 / 9; object-fit: cover; }
 .rowtext-note { margin-top: 6px; font-size: 14px; color: var(--ink-2); max-width: 30em; }
 
 .sheet-link {
   display: inline-block;
   font: 400 11px/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase;
   color: var(--rust); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
-  cursor: zoom-in; padding: 13px 0; margin-block: -6px -13px;
+  cursor: zoom-in; padding: 14px 0; margin-block: -7px -14px;
 }
 .sheet-link:hover { color: var(--ink); }
-.cap .sheet-link { display: block; width: fit-content; margin-block: -8px -13px; }
+.cap .sheet-link { display: block; width: fit-content; margin-block: -9px -14px; }
 
 /* ---------------------------------------------------------------- PAPER DOLL */
 .stage {
@@ -384,10 +424,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tag[aria-pressed="true"] .tag-n { color: var(--ink); }
 
 /* ---------------------------------------------------------------- FLIP-STACK */
-.flip-body { display: grid; gap: var(--gap); }
-.flip .stage { cursor: ew-resize; }
-.flip .frames { height: min(calc(var(--vh, 1vh) * 60), 580px); }
-.flip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+/* the panel is cut to the figure (frame ratio --ar, set by the script), not to the column */
+.flip { --fh: min(calc(var(--vh, 1vh) * 72), 680px); --fpad: clamp(28px, 4vw, 56px); }
+.flip-body { display: grid; gap: var(--gap); width: min(100%, calc(var(--fh) * var(--ar) + 2 * var(--fpad))); }
+.flip .stage { cursor: ew-resize; padding-inline: var(--fpad); }
+.flip .frames { width: 100%; height: auto; }
+.flip-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
 .flip-head .c-hint { margin: 0; white-space: nowrap; }
 .ruler { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--ink); }
 .ruler button {
@@ -420,7 +462,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .oi-cell figcaption { font: 400 11px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); min-height: 4.2em; }
 .oi-cell figcaption b { font-weight: 400; color: var(--rust); margin-right: 8px; }
 .oi-cell figcaption i { display: block; font-style: normal; color: var(--ink-2); text-transform: none; letter-spacing: .02em; }
-.oi-cell figcaption em { display: block; font-style: normal; color: var(--ink-2); font-size: 10px; margin-top: 2px; }
+.oi-cell figcaption em { display: block; font-style: normal; color: var(--ink-2); margin-top: 2px; }
 .oi-sheets { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 28px; margin-top: 14px; color: var(--ink-2); }
 .oi-sheets .sheet-link { margin-block: 0; }
 
@@ -491,6 +533,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .v-stage img.mat { background: var(--paper); padding: clamp(8px, 1.6vw, 24px); }
 .v-stage img.paper { background: var(--rim); }
 .v-stage.can-zoom img { cursor: zoom-in; }
+/* zoomed tall figure on a short screen: it fills the width (never past its own pixels) and scrolls down */
+.v-stage.zoom-y { align-items: flex-start; overflow-y: auto; overflow-x: hidden; touch-action: pan-y pinch-zoom; }
+.v-stage.zoom-y img { width: min(100%, var(--nw, 100%)); height: auto; max-height: none; flex: none; cursor: zoom-out; margin-block: 0 auto; }
 /* zoomed: the sheet fills the height and scrolls sideways */
 .v-stage.zoom { justify-content: flex-start; overflow-x: auto; overflow-y: hidden; padding-inline: 0; touch-action: pan-x pan-y pinch-zoom; }
 .v-stage.zoom img { height: 100%; max-height: none; max-width: none; width: auto; flex: none; cursor: zoom-out; }
@@ -508,6 +553,8 @@ html.anim .rv.in { opacity: 1; transform: none; }
 }
 html.still { scroll-behavior: auto; }
 html.still .co .sh { animation: none; }
+/* the pieces are laid down once the name's font is there (or after a short wait): see the script in <head> */
+html.js:not(.go) .co .sh { animation-play-state: paused; }
 
 .noscript { padding-block: 40px; color: var(--ink-2); }
 
@@ -518,9 +565,31 @@ html.still .co .sh { animation: none; }
   .info-contact { grid-column: 9 / 13; }
 }
 
-/* short landscape screens (phones on their side) */
+/* short screens (phones on their side): the viewer's bars give their room to the picture */
+@media (max-height: 480px) {
+  .v-bar, .v-foot { padding-block: 0; }
+  .v-btn { min-height: 40px; padding-block: 0; }
+  .v-stage { padding: 6px; }
+  .v-cap .cap-c, .v-cap .lowres-note { display: none; }
+}
+/* ... and the whole collage is sized to fit that one short screen, with the line beside Tony */
 @media (min-width: 720px) and (max-height: 480px) {
-  .hero { min-height: 0; }
+  .hero { min-height: 0; padding-block: 8px 12px; }
+  .hero-stage { font-size: clamp(64px, calc((var(--vh, 1vh) * 100 - var(--nav-h) - 24px) / 3.2), 290px); margin-inline: 0; }
+  .hero-tag { left: 4.62em; top: 2.5em; }
+  .hero-tag .mono span { display: block; }
+  .hero-tag .tag-b { padding-left: 17px; }
+}
+
+/* tablets and small laptops: an item may take other columns (--t); the doll stacks so its figure stays large */
+@media (min-width: 720px) and (max-width: 1100px) {
+  .row > * { grid-column: var(--t, var(--c, 1 / -1)); }
+  .doll-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "head" "stage" "tags" "now";
+  }
+  .doll-tags { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ---------------------------------------------------------------- MOBILE GRID */
@@ -529,12 +598,14 @@ html.still .co .sh { animation: none; }
   .row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .row > * { grid-column: var(--m, 1 / -1); }
   /* captions always start on the gutter; only the picture of a tall figure is centred */
-  .plate--fig { --fig-h: min(calc(var(--vh, 1vh) * 70), 620px); }
-  .plate--fig.plate--small { --fig-h: min(calc(var(--vh, 1vh) * 38), 320px); }
+  .row.eq { flex-wrap: wrap; }
+  .row.eq > * { flex: var(--fxm, 0 0 100%); }
+  .plate--fig, .plate--fig.plate--dollh { --fig-h: min(calc(var(--vh, 1vh) * 54), 480px); }
+  .plate--fig.plate--small { --fig-h: min(calc(var(--vh, 1vh) * 36), 300px); }
   .plate--fig > :first-child { margin-inline: auto; }
   .cap-p { display: block; }
   .cap-p::before { content: none; }
-  .stack .cap-p, .row > .plate--lowres .cap-p { display: none; }   /* narrow columns: the group label already names it */
+  .row > .plate--lowres .cap-p { display: none; }   /* narrow columns: the group label already names it */
 
   /* paper doll: figure and the four tags always fit one screen together */
   .doll-body {
@@ -543,12 +614,14 @@ html.still .co .sh { animation: none; }
     grid-template-areas: "head head" "stage tags" "now now";
   }
   .frames { height: min(calc(var(--vh, 1vh) * 50), 420px); height: min(calc(var(--vh, 1svh) * 50), 420px); }
-  .flip .frames { height: min(calc(var(--vh, 1vh) * 54), 460px); }
+  .flip-body { width: auto; }
+  .flip .stage { padding-inline: 16px; }
+  .flip .frames { width: auto; height: min(calc(var(--vh, 1vh) * 54), 460px); }
   .doll-tags { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 6px; }
   .tag { padding: 3px; }
   .tag-img { flex: 1 1 0; min-height: 0; overflow: hidden; }
   .tag img { height: 100%; object-fit: cover; object-position: 50% 0; }
-  .tag-n { position: absolute; left: 3px; top: 3px; margin: 0; padding: 3px 5px 2px; background: var(--paper); font-size: 10px; letter-spacing: .04em; }
+  .tag-n { position: absolute; left: 3px; top: 3px; margin: 0; padding: 3px 5px 2px; background: var(--paper); letter-spacing: .04em; }
   .tag-n b { margin: 0; }
   .tag-n span { display: none; }
   .doll-now { min-height: 2.9em; }
@@ -566,3 +639,5 @@ html.still .co .sh { animation: none; }
   .v-stage { padding: 8px 0; }
   .v-stage img.mat { padding: 6px; }
 }
+
+.about-text{white-space:pre-line;font-size:clamp(18px,1.55vw,23px);line-height:1.38;max-width:38em}
