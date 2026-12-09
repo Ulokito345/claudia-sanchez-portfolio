@@ -650,3 +650,6 @@ html.js:not(.go) .co .sh { animation-play-state: paused; }
 .cap:has(.sheet-link) { display: block !important; }
 .cap:has(.sheet-link) > span { display: none !important; }
 .doll-now { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* sin nombres de proyecto ni títulos de bloque; "Tony Russell 1976" una sola vez */
+.group-name, .c-title, .oi-head { display: none !important; }
+.group:has([data-view="48"]) .group-name { display: inline !important; }
