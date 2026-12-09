@@ -43,6 +43,8 @@ html.fxh-on .co-guitar .sh { position: relative; }
   position: absolute; left: -8px; top: 2.5em; z-index: 30;
   display: flex; flex-direction: column; align-items: flex-start;
 }
+/* desktop: the square of "Sonido" stands on the left edge of the name */
+@media (min-width: 720px) { .fxh-ui { left: 1px; } }
 .fxh-btn {
   display: inline-flex; align-items: center;
   min-height: 34px; padding: 0 2px;
@@ -59,8 +61,8 @@ html.fxh-on .co-guitar .sh { position: relative; }
 .fxh-tidy .fxh-l::before { content: ""; display: block; width: 7px; height: 1px; background: currentColor; }
 /* first strum with the sound off: the toggle shows itself for a moment */
 .fxh-ui.fxh-hint .fxh-sound { color: var(--ink); }
-.fxh-ui.fxh-hint .fxh-sq { border-color: var(--rust); animation: fxh-nudge .42s cubic-bezier(.2, .75, .25, 1) 3; }
-@keyframes fxh-nudge { 50% { transform: scale(1.9); } }
+.fxh-ui.fxh-hint .fxh-sq { border-color: var(--rust); animation: fxh-nudge .42s cubic-bezier(.2, .75, .25, 1) 1; }
+@keyframes fxh-nudge { 50% { transform: scale(1.5); } }
 
 @media (pointer: coarse) { .fxh-btn { min-height: 44px; } }
 @media (max-width: 719px) {

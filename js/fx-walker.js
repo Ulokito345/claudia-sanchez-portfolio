@@ -1,8 +1,10 @@
-/* fx-walker — a companion that follows you down the page.
-   The cat cut-out of the hero collage reappears at the bottom-left once the hero has scrolled away and
-   hops along the bottom edge while the page scrolls: left edge = start of the work, right edge = end of
-   the galleries. The Info sheet then slides over it (css gives .info a higher layer), and the cat is
-   found lying on the hairline of the Info block, beside the cards (.fxw-home, a static cut-out).
+/* fx-walker — a companion that follows you down the page, and only while you move.
+   The cat cut-out of the hero collage comes up at the bottom edge while the page is scrolling (after the
+   hero has gone) and hops along it: left edge = start of the work, right edge = end of the galleries.
+   About a second after the last scroll it sinks back under the edge, so nothing ever rests on the artwork.
+   The Info sheet slides over it at the end (css gives .info a higher layer), and the cat is found lying on
+   the hairline of the Info block, beside the cards (.fxw-home, a static cut-out).
+   Purely decorative: no pointer events, not focusable, hidden from assistive technology.
    Independent progressive enhancement: needs css/fx-walker.css; if anything is missing it does nothing. */
 (function () {
   'use strict';
@@ -11,7 +13,7 @@
 
   var SRC = 'assets/cutouts/cat-rim-700.webp';      /* 272 x 172: enough for 3x screens at this size */
   var RATIO = 272 / 172;
-  var TXT = { es: 'Volver arriba', en: 'Back to top' };
+  var REST = 1200;                                   /* ms after the last scroll before it sinks away */
 
   function cat(cls) {
     var im = doc.createElement('img');
@@ -30,10 +32,10 @@
     function calm() { return (mqReduce && mqReduce.matches) || root.classList.contains('still'); }
 
     /* ---- DOM: .fxw > .fxw-x (travel) > .fxw-s (rise / sink) > button.fxw-b > .fxw-hop (arc) > img (facing) */
-    var box = doc.createElement('div'); box.className = 'fxw';
+    var box = doc.createElement('div'); box.className = 'fxw'; box.setAttribute('aria-hidden', 'true');
     var mover = doc.createElement('div'); mover.className = 'fxw-x';
     var sink = doc.createElement('span'); sink.className = 'fxw-s';
-    var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'fxw-b'; btn.tabIndex = -1;
+    var btn = doc.createElement('span'); btn.className = 'fxw-b';
     var hop = doc.createElement('span'); hop.className = 'fxw-hop';
     var img = cat('fxw-img');
     hop.appendChild(img); btn.appendChild(hop); sink.appendChild(btn); mover.appendChild(sink); box.appendChild(mover);
@@ -41,19 +43,13 @@
     var home = doc.createElement('span'); home.className = 'fxw-home'; home.setAttribute('aria-hidden', 'true');
     var homeImg = cat('fxw-home-img'); home.appendChild(homeImg);
 
-    function label() {
-      var l = (root.lang || 'es').slice(0, 2).toLowerCase();
-      btn.setAttribute('aria-label', TXT[l] || TXT.es);
-    }
-    label();
-    if (win.MutationObserver) new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
-
     /* ---- state */
     var ready = false, shown = false, raf = 0, last = 0;
     var W = 0, H = 0, catW = 0, catH = 0;
     var y0 = 0, y1 = 1, yHide = 1e9, xL = 0, xR = 0;
     var x = 0, xt = 0, dir = 1, face = 1;
-    var hopping = false, hopT = 0, hopH = 0, land = 0, poke = false;
+    var hopping = false, hopT = 0, hopH = 0, land = 0;
+    var moving = false, restT = 0, lastY = -1;
     var sx = -1, sh = '', sf = 2;
 
     function scrollY() { return win.pageYOffset || root.scrollTop || 0; }
@@ -62,7 +58,7 @@
       if (root.classList.contains('viewing')) return;         /* body is pinned while the viewer is open */
       W = root.clientWidth; H = win.innerHeight;
       var sy = scrollY();
-      catH = btn.offsetHeight || 56; catW = Math.round(catH * RATIO);
+      catH = btn.offsetHeight || 40; catW = Math.round(catH * RATIO);
       var navH = nav ? nav.offsetHeight : 0;
       var gut = Math.max(10, Math.min(56, W * 0.04));
       var infoTop = info.getBoundingClientRect().top + sy;
@@ -76,7 +72,8 @@
       var ok = false;
       if (infoCut && infoUno && infoCut.offsetHeight && infoUno.offsetWidth) {
         if (home.parentNode !== infoCut) infoCut.appendChild(home);
-        var left = infoUno.offsetLeft - catW - Math.max(8, Math.round(catW * 0.14));
+        var homeW = Math.round((home.offsetHeight || 56) * RATIO);
+        var left = infoUno.offsetLeft - homeW - Math.max(8, Math.round(homeW * 0.14));
         if (left >= 0) { home.style.left = left + 'px'; ok = true; }
       }
       home.style.display = ok ? '' : 'none';
@@ -91,9 +88,7 @@
       if (on === shown) return;
       shown = on;
       box.classList.toggle('is-on', on);
-      btn.tabIndex = on ? 0 : -1;
       if (on) { x = xt; hopping = false; hopT = 0; land = 0; face = dir; }
-      else if (doc.activeElement === btn) btn.blur();
     }
 
     function paint() {
@@ -116,12 +111,12 @@
       var dt = Math.min(50, now - (last || now)); last = now;
       var sy = scrollY();
       target(sy);
-      show(sy >= y0 - 0.5 && sy < yHide);
+      show(moving && sy >= y0 - 0.5 && sy < yHide);
       if (!shown) { last = 0; return; }
 
       if (calm()) {                               /* no autonomous motion: just sit at the progress position */
         if (Math.abs(xt - x) > 0.5) dir = xt > x ? 1 : -1;
-        x = xt; face = dir; hopping = false; land = 0; poke = false;
+        x = xt; face = dir; hopping = false; land = 0;
         paint(); last = 0; return;
       }
 
@@ -130,8 +125,8 @@
       x += d * (1 - Math.exp(-dt / 170));
       if (ad < 0.3) x = xt;
 
-      if (!hopping && (ad > 0.8 || poke)) {
-        hopping = true; hopT = 0; poke = false;
+      if (!hopping && ad > 0.8) {
+        hopping = true; hopT = 0;
         hopH = (catH * 0.17) * Math.max(0.7, Math.min(1.35, 0.7 + ad / 60));
       }
       if (hopping) {
@@ -143,23 +138,24 @@
       if (Math.abs(dir - face) < 0.02) face = dir;
 
       paint();
-      if (hopping || land > 0 || face !== dir || x !== xt || poke) raf = win.requestAnimationFrame(frame);
+      if (hopping || land > 0 || face !== dir || x !== xt) raf = win.requestAnimationFrame(frame);
       else last = 0;
     }
     function wake() { if (ready && !raf) raf = win.requestAnimationFrame(frame); }
     function relayout() { if (!ready) return; measure(); sx = -1; wake(); }
+    /* it is only there while the page is actually moving, and for a moment after */
+    function rest() { restT = 0; moving = false; wake(); }
+    function onScroll() {
+      var sy = scrollY();
+      if (sy === lastY) return;
+      lastY = sy;
+      moving = true;
+      if (restT) clearTimeout(restT);
+      restT = setTimeout(rest, REST);
+      wake();
+    }
 
     /* ---- wiring */
-    btn.addEventListener('click', function () {
-      var kb = doc.activeElement === btn;
-      try { win.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); } catch (e) { win.scrollTo(0, 0); }
-      var name = doc.querySelector('.nav-name');
-      if (kb && name) { try { name.focus({ preventScroll: true }); } catch (e2) { /* ignore */ } }
-    });
-    btn.addEventListener('pointerenter', function (e) {         /* a mouse brushing it: one small hop */
-      if (e.pointerType === 'mouse' && shown && !calm()) { poke = true; wake(); }
-    });
-
     function start() {
       if (ready) return;
       doc.body.appendChild(box);
@@ -168,8 +164,8 @@
       ready = true;
       doc.body.classList.add('fxw-live');
       homeImg.src = SRC;
-      measure(); target(scrollY()); x = xt;
-      win.addEventListener('scroll', wake, { passive: true });
+      measure(); target(scrollY()); x = xt; lastY = scrollY();
+      win.addEventListener('scroll', onScroll, { passive: true });
       win.addEventListener('resize', relayout, { passive: true });
       win.addEventListener('orientationchange', relayout, { passive: true });
       win.addEventListener('load', relayout);

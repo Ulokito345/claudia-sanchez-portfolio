@@ -3,8 +3,9 @@
 
    1) Every cut-out can be picked up, dragged like a loose piece of paper and dropped anywhere inside
       the hero. A tiny "ORDENAR / TIDY UP" button appears once something has moved and glides it all home.
-      Mouse/pen: drag. Touch: press-and-hold (~180 ms) or a clearly horizontal move; vertical swipes scroll.
-   2) The guitar plays: a tap, a click, or the mouse crossing its strings makes six drawn strings vibrate
+      Mouse/pen: drag. Touch: a long press (~half a second, finger still) or a clearly horizontal move;
+      vertical swipes scroll, also when the thumb rested on a piece first.
+   2) The guitar plays: a tap, a click, or the mouse moving ACROSS its strings makes six drawn strings vibrate
       (transform only) and, if "SONIDO / SOUND" is on, a soft synthesised chord (Karplus-Strong, WebAudio,
       created only after the toggle is pressed; off by default).
 
@@ -55,6 +56,8 @@
     label();
     if (win.MutationObserver) new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
     stage.appendChild(ui);
+    /* the stylesheet is the other half of the effect: without it, leave the page alone */
+    if (getComputedStyle(ui).position !== 'absolute') { stage.removeChild(ui); return; }
     root.classList.add('fxh-on');
 
     var heroVisible = true;
@@ -127,7 +130,7 @@
     function place(p) { p.el.style.transform = (p.x || p.y) ? 'translate(' + p.x.toFixed(4) + 'em,' + p.y.toFixed(4) + 'em)' : ''; }
 
     /* ------------------------------------------------------------ pick up / drop */
-    var HOLD = 180;
+    var HOLD = 500, TRAVEL = 4;      /* long press (ms); least travel (px) that counts as having moved a piece */
     var act = null;      /* { p, id, touch, sx, sy, ox, oy, dragging, timer, lim, e } */
     var raf = 0;
 
@@ -144,12 +147,14 @@
         endGlide(p); place(p);
       }
       var H = hero.getBoundingClientRect(), R = p.img.getBoundingClientRect(), pad = 4;
-      a.e = e; a.ox = p.x; a.oy = p.y; a.bx = a.lx; a.by = a.ly;
+      a.e = e; a.ox = p.x; a.oy = p.y; a.bx = a.lx; a.by = a.ly; a.far = 0;
       /* how far the piece may travel from here and still lie inside the hero */
       a.lim = {
         x0: Math.min(0, H.left + pad - R.left), x1: Math.max(0, H.right - pad - R.right),
         y0: Math.min(0, H.top + pad - R.top), y1: Math.max(0, H.bottom - pad - R.bottom)
       };
+      /* (only a piece lying against the top or bottom edge needs that look at the first few px) */
+      if (a.held) a.sure = -a.lim.y0 >= 6 && a.lim.y1 >= 6;
       a.dragging = true;
       raise(p);
       p.el.style.setProperty('--fxh-tilt', (a.lx < R.left + R.width / 2 ? 1.6 : -1.6) + 'deg');
@@ -162,6 +167,7 @@
       var a = act; if (!a || !a.dragging) return;
       var dx = Math.max(a.lim.x0, Math.min(a.lim.x1, a.lx - a.bx));
       var dy = Math.max(a.lim.y0, Math.min(a.lim.y1, a.ly - a.by));
+      a.far = Math.max(a.far, Math.abs(dx) + Math.abs(dy));
       a.p.x = a.ox + dx / a.e; a.p.y = a.oy + dy / a.e;
       place(a.p);
     }
@@ -172,8 +178,17 @@
       if (!a.dragging) {
         if (a.touch) {
           if (ax > 10 && ax > ay * 1.5) beginDrag();                /* clearly sideways: it is a drag */
-          else if (ay > 10 || ax > 14) { finish(false); return; }   /* a scroll: let it go */
+          else if (ay > 8 || ax > 14) { finish(false); return; }    /* a scroll: let it go (and no long press) */
         } else if (ax + ay > 4) beginDrag();
+      } else if (a.held && !a.sure) {
+        /* picked up by a long press: the first few px decide. Mostly vertical AND the piece cannot go that
+           way (it lies against the hero's edge) = the thumb wants to scroll: put it down, the page moves */
+        var mx = a.lx - a.bx, my = a.ly - a.by;
+        if (Math.abs(mx) + Math.abs(my) > 6) {
+          var free = my < 0 ? -a.lim.y0 : a.lim.y1;
+          if (Math.abs(my) > Math.abs(mx) * 1.2 && free < 6) { finish(false); return; }
+          a.sure = true;
+        }
       }
       if (a.dragging && !raf) raf = requestAnimationFrame(moveDrag);
     }
@@ -190,7 +205,10 @@
         p.el.classList.remove('fxh-held');
         root.classList.remove('fxh-drag');
         try { stage.releasePointerCapture(a.id); } catch (err) { /* ignore */ }
-        if (Math.abs(p.x) + Math.abs(p.y) > .004) p.moved = true;
+        /* a piece only counts as moved if it really travelled: a press or a scroll never leaves "Ordenar" behind */
+        /* (tap is false when the browser took the gesture back, e.g. to scroll: the piece returns to where it was) */
+        if (tap && a.far >= TRAVEL) p.moved = true;
+        else { p.x = a.ox; p.y = a.oy; place(p); if (!p.moved) settleHome(p); }
         syncTidy();
       } else if (tap && a.p.isGuitar) strum(1, true);
     }
@@ -204,7 +222,7 @@
       var p = pieceAt(ev.clientX, ev.clientY, touch ? 9 : 0);
       if (!p) return;
       act = { p: p, id: ev.pointerId, touch: touch, sx: ev.clientX, sy: ev.clientY, lx: ev.clientX, ly: ev.clientY, dragging: false, timer: 0 };
-      if (touch) act.timer = setTimeout(function () { if (act && !act.dragging) beginDrag(); }, HOLD);
+      if (touch) act.timer = setTimeout(function () { if (act && !act.dragging) { act.held = true; beginDrag(); } }, HOLD);
       win.addEventListener('pointermove', onMove, { passive: true });
       win.addEventListener('pointerup', onUp, { passive: true });
       win.addEventListener('pointercancel', onCancel, { passive: true });
@@ -213,7 +231,7 @@
     /* once a piece is in the hand the page must not scroll under the finger (this is the one listener that
        cannot be passive; it does nothing at all unless a piece is being dragged by touch) */
     hero.addEventListener('touchmove', function (ev) {
-      if (act && act.dragging && act.touch && ev.cancelable) ev.preventDefault();
+      if (act && act.dragging && act.touch && (!act.held || act.sure) && ev.cancelable) ev.preventDefault();
     }, { passive: false });
     /* no text selection / image drag / long-press menu when the press lands on a piece */
     hero.addEventListener('mousedown', function (ev) {
@@ -444,14 +462,13 @@
     }
 
     /* ------------------------------------------------------------ mouse hover: cursor + strumming across the strings */
-    var hraf = 0, hx = 0, hy = 0, over = null, side = 0, lastEnter = 0;
+    var hraf = 0, hx = 0, hy = 0, over = null, side = 0;
     function hover() {
       hraf = 0;
       if (act) return;
       var p = pieceAt(hx, hy, 0);
       if (p !== over) {
-        root.classList.toggle('fxh-over', !!p);
-        if (p && p === guitar && performance.now() - lastEnter > 1200) { lastEnter = performance.now(); strum(1, false); }
+        root.classList.toggle('fxh-over', !!p);       /* entering the guitar does nothing: only crossing its strings plays */
         over = p;
       }
       if (!guitar || !shown(guitar) || (p && p !== guitar)) { side = 0; return; }
