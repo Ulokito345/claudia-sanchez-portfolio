@@ -1,0 +1,86 @@
+/* fx-light.css — "Fondos y color": the same place under another light.
+   Everything here is scoped to classes that js/fx-light.js adds (lx-*); without the script nothing applies. */
+
+/* ---- the master plate: registered ambience layers laid over the sharp original */
+.lx-host { position: relative; }
+.lx-layers { position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none; }
+.lx-layers img {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0;
+  transition: opacity .38s linear;
+}
+
+/* ---- the column that held the two small variants now holds the control */
+.stack.lx-stack > .plate { display: none; }
+.stack.lx-stack { row-gap: 10px; }
+.lx-stack > .lx, .lx-stack > .lx-room { grid-column: 1 / -1; min-width: 0; }
+
+/* ---- the control: small swatches on a hairline ruler, one rust mark that slides */
+.lx {
+  --lg: 8px;                       /* gap between stops */
+  --n: 3;
+  position: relative; display: block;
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.lx.is-drag { cursor: ew-resize; }
+.lx:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.lx-stops { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: var(--lg); }
+.lx-stop { position: relative; display: block; min-width: 0; }
+.lx-sw { display: block; aspect-ratio: 16 / 9; background: var(--panel); overflow: hidden; }
+.lx-sw img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lx-name {
+  position: relative; display: block; margin-top: 9px;
+  padding: 15px 0 8px; min-height: 36px;
+  border-top: 1px solid var(--ink);
+  font: 400 11px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+  text-align: center; white-space: nowrap; color: var(--ink-2);
+}
+/* the ruler is one unbroken line: each stop's hairline reaches across the gap to the next */
+.lx-stop + .lx-stop .lx-name::after {
+  content: ""; position: absolute; right: 100%; top: -1px; width: var(--lg); height: 1px; background: var(--ink);
+}
+.lx-name::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 8px; background: var(--ink); }
+@media (hover: hover) { .lx-stop:hover .lx-name { color: var(--ink); } }
+.lx-stop.is-on .lx-name { color: var(--rust); }
+
+.lx-mark {
+  position: absolute; left: 0; bottom: 0; height: 36px;      /* = .lx-name box, so the mark hangs from the line */
+  width: calc((100% - (var(--n) - 1) * var(--lg)) / var(--n));
+  transform: translateX(calc(var(--p, 0) * (100% + var(--lg))));
+  transition: transform .38s cubic-bezier(.3, .7, .2, 1);
+  pointer-events: none;
+}
+.lx-mark::before {
+  content: ""; position: absolute; left: 50%; top: -1px; width: 3px; height: 12px; margin-left: -1px;
+  background: var(--rust);
+}
+/* while a finger or the mouse is scrubbing, picture and mark follow it directly */
+.lx-scrub .lx-mark, .lx-scrub.lx-layers img, .lx-scrub .lx-layers img { transition: none; }
+
+/* without swatches (two small tests: the picture above is already the size of a swatch) */
+.lx--plain .lx-name { margin-top: 0; }
+
+/* ---- Tony's room: two small colour tests in one box, hard cut */
+.lx-room { display: grid; row-gap: 10px; }
+.lx-stage { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--panel); overflow: hidden; }
+.lx-stage img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.lx-stage img.is-on { opacity: 1; }
+@media (min-width: 720px) {
+  /* kept at the size of the small tests it replaces, in the right-hand column like the controls above */
+  .stack--pair.lx-stack > .stack-label, .stack--pair.lx-stack > .lx-room { grid-column: 2; }
+}
+
+@media (max-width: 719px) {
+  .lx { --lg: 6px; }
+  .lx-name { min-height: 44px; padding-bottom: 14px; }
+  .lx-mark { height: 44px; }
+}
+
+/* calm modes: hard cuts */
+@media (prefers-reduced-motion: reduce) {
+  .lx-layers img, .lx-mark { transition: none; }
+}
+html.still .lx-layers img, html.still .lx-mark { transition: none; }

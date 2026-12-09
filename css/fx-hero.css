@@ -1,0 +1,82 @@
+/* ==========================================================================
+   fx-hero — the hero cut-outs can be picked up, and Tony's guitar plays.
+   Progressive enhancement for js/fx-hero.js: every rule is scoped to html.fxh-on
+   (set by the module once it has found the collage) or to elements the module creates.
+   Palette, radii and shadows follow style.css: no blur, no gradients.
+   ========================================================================== */
+
+/* vertical swipes keep scrolling the page; horizontal moves and press-and-hold reach the module */
+html.fxh-on .hero-stage {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+html.fxh-over .hero { cursor: grab; }
+html.fxh-drag .hero, html.fxh-drag .hero * { cursor: grabbing; }
+
+/* a held piece: it rises by exactly what its hard shadow grows, so the shadow stays on the paper */
+html.fxh-on .co .sh { transition: rotate .18s cubic-bezier(.2, .75, .25, 1); }
+.co.fxh-held { filter: drop-shadow(.05em .066em 0 rgba(18, 19, 8, .34)); will-change: transform; }
+.co.fxh-held .sh { translate: -.026em -.034em; rotate: var(--fxh-tilt, 1.5deg); }
+@media (max-width: 719px) {
+  .co.fxh-held { filter: drop-shadow(.05em .066em 0 rgba(18, 19, 8, .32)); }
+  .co.fxh-held .sh { translate: -.03em -.038em; }
+}
+/* tidy up: every piece glides home */
+.co.fxh-glide { transition: transform .62s cubic-bezier(.2, .75, .25, 1); }
+
+/* strings drawn over the guitar; invisible at rest */
+html.fxh-on .co-guitar .sh { position: relative; }
+.fxh-strings {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+  transform: rotate(var(--r, 0deg));
+  opacity: 0; transition: opacity .3s linear;
+}
+.fxh-strings.is-on { opacity: 1; transition-duration: .03s; }
+.fxh-strings path { fill: none; stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.fxh-strings path.b { stroke: var(--rim); }
+.fxh-strings.is-fine path { stroke-width: .7px; }
+
+/* the two tiny controls: a short column in the empty corner under the lighter, beside the guitar's body */
+.fxh-ui {
+  position: absolute; left: -8px; top: 2.5em; z-index: 30;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.fxh-btn {
+  display: inline-flex; align-items: center;
+  min-height: 34px; padding: 0 2px;
+  font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ink-2);
+}
+/* the label carries a patch of paper, so it stays legible when a cut-out is dropped underneath it */
+.fxh-l { display: inline-flex; align-items: center; gap: 9px; padding: 5px 6px; background: var(--paper); }
+.fxh-btn[hidden] { display: none; }
+.fxh-btn:hover { color: var(--ink); }
+.fxh-sq { display: block; width: 7px; height: 7px; border: 1px solid currentColor; }
+.fxh-sound[aria-pressed="true"] { color: var(--ink); }
+.fxh-sound[aria-pressed="true"] .fxh-sq { background: var(--rust); border-color: var(--rust); }
+.fxh-tidy .fxh-l::before { content: ""; display: block; width: 7px; height: 1px; background: currentColor; }
+/* first strum with the sound off: the toggle shows itself for a moment */
+.fxh-ui.fxh-hint .fxh-sound { color: var(--ink); }
+.fxh-ui.fxh-hint .fxh-sq { border-color: var(--rust); animation: fxh-nudge .42s cubic-bezier(.2, .75, .25, 1) 3; }
+@keyframes fxh-nudge { 50% { transform: scale(1.9); } }
+
+@media (pointer: coarse) { .fxh-btn { min-height: 44px; } }
+@media (max-width: 719px) {
+  /* phones: one row directly under the two lines of the tagline, squares aligned */
+  .fxh-ui { top: calc(3.32em + 35px); flex-direction: row; align-items: center; gap: 6px; }
+  .fxh-btn { min-height: 44px; font-size: 10.5px; letter-spacing: .05em; }
+}
+/* phones on their side: the collage is tight against the left edge, the row goes under the tagline beside Tony */
+@media (min-width: 720px) and (max-height: 480px) {
+  .fxh-ui { left: 4.62em; top: auto; bottom: -8px; margin-left: -8px; flex-direction: row; align-items: center; gap: 6px; }
+  .fxh-btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fxh-on .co .sh, .co.fxh-glide, .fxh-strings { transition: none; }
+  .fxh-ui.fxh-hint .fxh-sq { animation: none; }
+}
+html.still.fxh-on .co .sh, html.still .co.fxh-glide, html.still .fxh-strings { transition: none; }
+html.still .fxh-ui.fxh-hint .fxh-sq { animation: none; }

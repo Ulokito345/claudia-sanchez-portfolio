@@ -1,0 +1,64 @@
+/* fx-walker — the cat from the hero collage walks along the bottom edge as a quiet scroll-progress mark.
+   Progressive enhancement: everything here only applies once js/fx-walker.js has created its nodes. */
+
+.fxw {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;      /* above content, below .nav (50) and .viewer (200) */
+  height: 0; pointer-events: none;
+}
+.fxw, .fxw-home { --fxw-h: 56px; }
+
+/* the Info sheet slides OVER the walker at the end of the page (the cat is then found glued inside it) */
+body.fxw-live > .info { position: relative; z-index: 41; }
+
+/* .fxw-x: horizontal travel, written by the script */
+.fxw-x {
+  position: absolute; left: 0; bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  will-change: transform;
+  filter: drop-shadow(3px 4px 0 rgba(18, 19, 8, .32));
+}
+/* .fxw-s: comes up from under the edge when the hero has scrolled away, sinks back when it returns */
+.fxw-s {
+  display: block;
+  transform: translate3d(0, calc(100% + 24px + env(safe-area-inset-bottom, 0px)), 0);
+  visibility: hidden;
+  transition: transform .34s cubic-bezier(.3, .7, .3, 1), visibility 0s linear .34s;
+}
+.fxw.is-on .fxw-s {
+  transform: none; visibility: visible;
+  transition: transform .42s cubic-bezier(.2, 1.3, .4, 1), visibility 0s;
+}
+.fxw-b {
+  display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  height: var(--fxw-h); line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: none;                       /* touch: purely decorative, never steals a tap */
+}
+.fxw-b:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+.fxw-x:has(.fxw-b:focus-visible) { filter: none; }      /* so the focus ring does not get a paper shadow too */
+.fxw-hop, .fxw-img { display: block; height: 100%; }
+.fxw-hop { transform-origin: 50% 100%; will-change: transform; }
+.fxw-img, .fxw-home-img { width: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
+
+/* the cat at home: a static cut-out on the hairline of the Info block, same treatment as its neighbours (.fc) */
+.fxw-home {
+  position: absolute; left: 0; bottom: -1px; display: block; height: var(--fxw-h); line-height: 0;
+  pointer-events: none;
+  filter: drop-shadow(3px 4px 0 rgba(18, 19, 8, .5));
+}
+.fxw-home-img { display: block; height: 100%; transform: scaleX(-1); }     /* it arrived walking to the right */
+
+@media (hover: hover) and (pointer: fine) {
+  .fxw.is-on .fxw-b { pointer-events: auto; cursor: pointer; }      /* click = back to the top */
+}
+@media (max-width: 719px) {
+  .fxw, .fxw-home { --fxw-h: 40px; }
+  .fxw-x { filter: drop-shadow(2px 3px 0 rgba(18, 19, 8, .32)); }
+  .fxw-home { filter: drop-shadow(2px 3px 0 rgba(18, 19, 8, .5)); }
+}
+
+html.viewing .fxw { display: none; }
+html.still .fxw-s, html.still .fxw.is-on .fxw-s { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fxw-s, .fxw.is-on .fxw-s { transition: none; }
+}
+@media print { .fxw { display: none; } }

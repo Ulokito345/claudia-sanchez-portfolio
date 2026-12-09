@@ -1,0 +1,93 @@
+/* fx-process — silhouette -> colour (plate 54) and onion skin (flip-stacks). See js/fx-process.js.
+   Colours: only the custom properties of style.css. No radius, no blur, no gradients. */
+
+/* ---------------------------------------------------------------- 1. SILHOUETTE -> COLOUR */
+.fxp-host { position: relative; }
+.fxp-sil { position: absolute; left: 0; top: 0; pointer-events: none; }
+.fxp-pair { position: absolute; inset: 0; display: none; }
+.fxp-pair.is-ready { display: block; }
+
+/* a patch of paper, cut to the silhouette, hides it while the coloured figure is laid on top */
+.fxp-cover {
+  position: absolute; display: block; background: var(--paper);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  visibility: hidden;
+}
+.fxp-fig {
+  position: absolute; display: block; visibility: hidden;
+  filter: drop-shadow(2px 3px 0 rgba(18, 19, 8, .3));
+  transform: translate3d(0, -7px, 0) rotate(-1.6deg);
+  transform-origin: 50% 100%;
+}
+.fxp-fig img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
+.fxp-pair.is-on .fxp-cover { visibility: visible; }
+.fxp-pair.is-on .fxp-fig {
+  visibility: visible; transform: none;
+  transition: transform .26s cubic-bezier(.2, .75, .25, 1);   /* the piece settles, as the hero cut-outs do */
+}
+.fxp-recline .fxp-fig { transform: translate3d(0, -6px, 0) rotate(1.2deg); }
+
+.fxp-hot {
+  position: absolute; display: block; padding: 0; margin: 0; border: 0; background: none;
+  min-width: 44px; min-height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto; cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.fxp-hot:focus-visible { outline: 2px solid var(--rust); outline-offset: 0; }
+
+/* marker under each silhouette that has a coloured version; the hint uses the same mark */
+.fxp-dot, .fxp-hint i {
+  display: block; width: 6px; height: 6px; background: var(--rust);
+}
+.fxp-dot { position: absolute; margin: -3px 0 0 -3px; }
+.fxp-pair.is-on .fxp-dot { background: none; box-shadow: inset 0 0 0 1px var(--rust); }
+.fxp-hint {
+  position: absolute; right: 2.5%; bottom: 5%; margin: 0;
+  display: none; align-items: center; gap: 7px;
+  color: var(--ink-2); line-height: 1; white-space: nowrap;
+}
+.fxp-sil.is-ready .fxp-hint { display: flex; }
+
+@media (max-width: 719px) {
+  .fxp-fig { filter: drop-shadow(1px 2px 0 rgba(18, 19, 8, .3)); }
+  .fxp-dot, .fxp-hint i { width: 5px; height: 5px; }
+  .fxp-hint { font-size: 10px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fxp-fig, .fxp-recline .fxp-fig { transform: none; }
+  .fxp-pair.is-on .fxp-fig { transition: none; }
+}
+html.still .fxp-fig, html.still .fxp-recline .fxp-fig { transform: none; }
+html.still .fxp-pair.is-on .fxp-fig { transition: none; }
+
+/* ---------------------------------------------------------------- 2. ONION SKIN */
+.fxp-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+.fxp-onion-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: -16px 0 -16px auto; padding: 16px 0; min-height: 44px;
+  background: none; border: 0;
+  color: var(--ink-2); white-space: nowrap; cursor: pointer;
+  touch-action: manipulation;
+}
+.fxp-onion-btn:hover { color: var(--ink); }
+.fxp-onion-btn[aria-pressed="true"] { color: var(--ink); }
+/* two sheets, one a step behind the other */
+.fxp-onion-btn i { position: relative; display: block; width: 13px; height: 12px; flex: none; }
+.fxp-onion-btn i::before, .fxp-onion-btn i::after {
+  content: ""; position: absolute; width: 8px; height: 9px; box-sizing: border-box;
+}
+.fxp-onion-btn i::before { left: 0; top: 0; border: 1px solid var(--rust); }
+.fxp-onion-btn i::after { right: 0; bottom: 0; border: 1px solid var(--teal); background: var(--paper); }
+.fxp-onion-btn[aria-pressed="true"] i::before { background: var(--rust); }
+.fxp-onion-btn[aria-pressed="true"] i::after { background: var(--teal); }
+
+.flip.fxp-onion .frames { isolation: isolate; }
+.flip.fxp-onion .frames img.on { z-index: 2; }
+.flip.fxp-onion .frames img.fxp-prev,
+.flip.fxp-onion .frames img.fxp-next { visibility: visible; z-index: 1; opacity: .3; }
+.flip.fxp-onion .frames img.fxp-prev.on,
+.flip.fxp-onion .frames img.fxp-next.on { opacity: 1; }
